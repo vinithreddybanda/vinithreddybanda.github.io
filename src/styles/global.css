@@ -60,15 +60,6 @@ button { color: inherit; font: inherit; }
 .commit-canvas img { display: block; width: 100%; height: auto; min-height: 60px; object-fit: contain; }
 .micro-note { margin: 9px 0 0; color: var(--subtle); font-size: 11px; }
 .micro-note a { color: var(--accent); }
-.updates-list { display: flex; flex-direction: column; gap: 7px; }
-.update-row { display: flex; align-items: center; gap: 12px; padding: 10px 11px; border: 1px solid var(--line-soft); border-radius: 12px; background: var(--surface); transition: border-color .2s, transform .2s, background .2s; }
-.update-row:first-child { border-top: 1px solid var(--line-soft); }
-.update-row:hover { border-color: var(--line); transform: translateY(-1px); }
-.update-mark { display: grid; flex: 0 0 36px; width: 36px; height: 36px; place-items: center; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--text); font-size: 14px; font-weight: 600; }
-.update-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; line-height: 1.45; }
-.update-copy strong { font-size: 13px; font-weight: 550; }
-.update-copy small { margin-top: 2px; color: var(--muted); font-size: 11px; }
-.update-date { color: var(--subtle); font: 9px var(--mono); white-space: nowrap; }
 .listening-card { display: flex; align-items: center; gap: 12px; min-height: 66px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); box-shadow: inset 0 1px rgba(255,255,255,.025); }
 .album-art { display: grid; flex: 0 0 46px; width: 46px; height: 46px; place-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--muted); font-size: 18px; }
 .album-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -125,7 +116,7 @@ button { color: inherit; font: inherit; }
 .dock-button { display: grid; width: 25px; height: 25px; padding: 0; place-items: center; border: 0; background: transparent; color: var(--text); cursor: pointer; transition: transform .2s ease, color .2s ease; }
 .dock-button:hover { color: var(--accent); transform: translateY(-2px); }
 .dock-button svg { display: block; width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.brand-button svg { width: 23px; height: 23px; fill: currentColor; stroke: none; }
+.brand-button .dock-brand-icon { display: block; width: 24px; height: 24px; background: currentColor; -webkit-mask: url("https://api.iconify.design/tabler/butterfly.svg") center / contain no-repeat; mask: url("https://api.iconify.design/tabler/butterfly.svg") center / contain no-repeat; }
 .sun-icon { display: none !important; }
 html[data-theme="light"] .moon-icon { display: none; }
 html[data-theme="light"] .sun-icon { display: block !important; }
@@ -161,11 +152,6 @@ body.menu-open { overflow: hidden; }
   .quiet-link { font-size: 11px; }
   .commit-canvas { padding: 12px 10px; border-radius: 11px; }
   .commit-canvas img { min-height: 52px; }
-  .update-row { gap: 10px; padding: 8px; border-radius: 10px; }
-  .update-mark { flex-basis: 33px; width: 33px; height: 33px; border-radius: 9px; font-size: 13px; }
-  .update-copy strong { font-size: 11px; }
-  .update-copy small { font-size: 10px; }
-  .update-date { font-size: 8px; }
   .project-item { padding: 10px; border-radius: 11px; }
   .project-icon { flex-basis: 35px; width: 35px; height: 35px; border-radius: 9px; font-size: 14px; }
   .project-heading { gap: 9px; }
@@ -286,10 +272,7 @@ html[data-theme="light"] .playing-indicator.active { background: #111; box-shado
 .timeline-content h3 { margin: 0; color: var(--text); font-size: 13px; font-weight: 570; letter-spacing: -.025em; }
 .timeline-tag { flex: 0 0 auto; padding: 3px 7px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); font: 8px var(--mono); letter-spacing: .05em; }
 .timeline-role { margin: 4px 0 0; color: var(--muted); font-size: 11px; }
-.timeline-description { margin: 5px 0 0; color: var(--subtle); font-size: 10px; line-height: 1.6; }
-.project-item, .update-row { border-color: var(--line-soft); background: var(--surface); border-radius: 14px; }
-.project-icon, .update-mark { border-color: var(--line); background: var(--panel); }
-.project-item:hover, .update-row:hover { border-color: var(--line); }
+.timeline-description { margin: 5px 0 0; color: var(--subtle); font-size: 10px; line-height: 1.6; }.project-item { border-color: var(--line-soft); background: var(--surface); border-radius: 14px; }.project-icon { border-color: var(--line); background: var(--panel); }.project-item:hover { border-color: var(--line); }
 .site-footer { border-color: var(--line); }
 .footer-bottom { border-color: var(--line); }
 .dock { border-radius: 18px; }
@@ -344,15 +327,12 @@ html[data-theme="light"] {
   --dock-bg: rgba(247,244,237,.9);
   --shadow: 0 12px 34px rgba(66,57,43,.09);
 }
-body, button, input, textarea, select { font-family: var(--sans); }
-.intro h1, .footer-intro h2, .editorial-heading, .project-name-wrap h3,
-.timeline-content h3, .education-copy h3, .update-copy strong {
+body, button, input, textarea, select { font-family: var(--sans); }.intro h1, .footer-intro h2, .editorial-heading, .project-name-wrap h3, .timeline-content h3, .education-copy h3 {
   font-family: var(--sans);
   font-feature-settings: "ss01" 1;
 }
 .intro h1 { font-weight: 560; letter-spacing: -.055em; }
-.cozy-note { font-family: var(--sans); font-size: 12px; color: var(--subtle); }
-.role, .update-date, .project-meta, .timeline-tag, .listening-state, .commit-caption {
+.cozy-note { font-family: var(--sans); font-size: 12px; color: var(--subtle); }.role, .project-meta, .timeline-tag, .listening-state, .commit-caption {
   font-family: var(--sans);
 }
 .commit-cell.level-0, .commit-legend .level-0 { background: #403d37; }
@@ -423,9 +403,7 @@ html[data-theme="light"] {
   --dock-bg: rgba(255,255,255,.92);
   --shadow: 0 14px 40px rgba(0,0,0,.08);
 }
-body { background: var(--bg); }
-.intro h1, .footer-intro h2, .editorial-heading, .project-name-wrap h3,
-.timeline-content h3, .profile-main h3, .update-copy strong {
+body { background: var(--bg); }.intro h1, .footer-intro h2, .editorial-heading, .project-name-wrap h3, .timeline-content h3, .profile-main h3 {
   font-family: var(--sans);
   font-weight: 560;
   letter-spacing: -.045em;
@@ -604,32 +582,24 @@ html[data-theme="light"] .playing-indicator.active {
   border-radius: 10px;
   background: var(--surface);
 }
-.commit-grid { gap: 3px; }
-.updates-list, .projects-list { gap: 0; }
-.update-row, .project-item {
+.commit-grid { gap: 3px; }.projects-list { gap: 0; }.project-item {
   border: 0;
   border-bottom: 1px solid var(--line-soft);
   border-radius: 0;
   background: transparent;
   box-shadow: none;
   padding: 11px 2px;
-}
-.update-row:first-child, .project-item:first-child { border-top: 0; }
-.update-row:hover, .project-item:hover {
+}.project-item:first-child { border-top: 0; }.project-item:hover {
   border-color: var(--line-soft);
   background: color-mix(in oklch, var(--surface) 45%, transparent);
   transform: none;
-}
-.update-mark, .project-icon {
+}.project-icon {
   flex-basis: 32px;
   width: 32px;
   height: 32px;
   border-radius: 8px;
   font-size: 12px;
 }
-.update-copy strong { font-size: 12px; }
-.update-copy small { font-size: 10px; }
-.update-date { font-size: 8px; }
 .project-heading { gap: 10px; }
 .project-name-wrap h3 { font-size: 13px; }
 .project-meta { font-size: 8px; }
@@ -698,8 +668,7 @@ html[data-theme="light"] .playing-indicator.active {
   .intro-copy { font-size: 12px; line-height: 1.72; }
   .section { padding-top: 29px; }
   .editorial-heading { font-size: 17px; margin-bottom: 11px; }
-  .section-title-row { margin-bottom: 10px; }
-  .update-row, .project-item { padding: 10px 1px; }
+  .section-title-row { margin-bottom: 10px; }.project-item { padding: 10px 1px; }
   .project-item > p { margin-left: 42px; }
   .profile-row { gap: 9px; }
   .profile-heading { gap: 7px; }
@@ -742,21 +711,10 @@ html[data-theme="light"] .playing-indicator.active {
 .section-title-row {
   align-items: center;
   margin-bottom: 12px;
-}
-
-.commit-canvas,
-.listening-panel,
-.updates-list,
-.projects-list,
-.profile-list {
+}.commit-canvas, .listening-panel, .projects-list, .profile-list {
   width: 100%;
   min-width: 0;
-}
-
-.profile-row,
-.update-row,
-.project-item,
-.timeline-item {
+}.profile-row, .project-item, .timeline-item {
   min-width: 0;
 }
 
@@ -771,11 +729,7 @@ html[data-theme="light"] .playing-indicator.active {
 
 .project-heading {
   min-width: 0;
-}
-
-.project-name-wrap,
-.update-copy,
-.profile-main {
+}.project-name-wrap, .profile-main {
   overflow-wrap: anywhere;
 }
 
@@ -828,9 +782,7 @@ html[data-theme="light"] .playing-indicator.active {
   }
   .commit-canvas {
     padding: 10px;
-  }
-  .update-row,
-  .project-item {
+  }.project-item {
     padding: 10px 1px;
   }
   .profile-row {
@@ -878,12 +830,6 @@ html[data-theme="light"] .playing-indicator.active {
   }
   .intro h1 {
     font-size: 26px;
-  }
-  .update-row {
-    gap: 8px;
-  }
-  .update-date {
-    display: none;
   }
   .project-item > p {
     margin-left: 0;
@@ -967,46 +913,21 @@ body {
   font-size: clamp(21px, 3.4vw, 25px);
   font-weight: 800;
   letter-spacing: -0.045em;
-}
-
-.update-row,
-.project-item,
-.profile-row,
-.timeline-item {
+}.project-item, .profile-row, .timeline-item {
   border-top: 0 !important;
   border-bottom: 0 !important;
-}
-
-.update-row,
-.project-item {
+}.project-item {
   padding-block: 13px;
 }
 
 .profile-row {
   padding-block: 15px;
-}
-
-.profile-main h3,
-.project-name-wrap h3,
-.timeline-content h3,
-.update-copy strong {
+}.profile-main h3, .project-name-wrap h3, .timeline-content h3 {
   font-weight: 750;
   letter-spacing: -0.025em;
-}
-
-.profile-subtitle,
-.profile-detail,
-.project-item > p,
-.update-copy small,
-.timeline-role,
-.timeline-description {
+}.profile-subtitle, .profile-detail, .project-item > p, .timeline-role, .timeline-description {
   font-weight: 450;
-}
-
-.project-meta,
-.profile-meta,
-.update-date,
-.timeline-tag {
+}.project-meta, .profile-meta, .timeline-tag {
   font-weight: 600;
 }
 
@@ -1159,39 +1080,27 @@ body { font-family: var(--sans); font-size: 13px; font-weight: 400; letter-spaci
 .commit-cell.level-1, .commit-legend .level-1 { background: color-mix(in oklch, var(--accent) 24%, var(--surface)); }
 .commit-cell.level-2, .commit-legend .level-2 { background: color-mix(in oklch, var(--accent) 44%, var(--surface)); }
 .commit-cell.level-3, .commit-legend .level-3 { background: color-mix(in oklch, var(--accent) 68%, var(--surface)); }
-.commit-cell.level-4, .commit-legend .level-4 { background: var(--accent); }
-
-.updates-list, .projects-list, .profile-list, .timeline-list { gap: 0; }
-.update-row, .project-item, .profile-row, .timeline-item {
+.commit-cell.level-4, .commit-legend .level-4 { background: var(--accent); }.projects-list, .profile-list, .timeline-list { gap: 0; }.project-item, .profile-row, .timeline-item {
   min-width: 0;
   border: 0 !important;
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-}
-.update-row, .project-item { padding: 8px 1px; }
+}.project-item { padding: 8px 1px; }
 .profile-row { padding: 10px 1px; }
-.timeline-item { padding: 9px 1px; }
-.update-row:hover, .project-item:hover, .timeline-item:hover {
+.timeline-item { padding: 9px 1px; }.project-item:hover, .timeline-item:hover {
   border: 0;
   background: color-mix(in oklch, var(--surface) 45%, transparent);
   transform: none;
-}
-.update-mark, .project-icon, .timeline-mark, .contribution-avatar {
+}.project-icon, .timeline-mark, .contribution-avatar {
   border-color: var(--line-soft);
   background: var(--panel);
   color: var(--muted);
-}
-.update-copy strong, .project-name-wrap h3, .profile-main h3,
-.timeline-content h3, .contribution-copy strong {
+}.project-name-wrap h3, .profile-main h3, .timeline-content h3, .contribution-copy strong {
   color: var(--text);
   font-weight: 700;
   letter-spacing: -.025em;
-}
-.update-copy small, .project-item > p, .profile-subtitle,
-.profile-detail, .timeline-role, .timeline-description,
-.contribution-copy small { color: var(--muted); }
-.project-meta, .profile-meta, .update-date, .timeline-tag { color: var(--subtle); }
+}.project-item > p, .profile-subtitle, .profile-detail, .timeline-role, .timeline-description, .contribution-copy small { color: var(--muted); }.project-meta, .profile-meta, .timeline-tag { color: var(--subtle); }
 .profile-logo { border-color: var(--line-soft); background: var(--surface); }
 .profile-logo img { filter: grayscale(1); }
 .role-history::before { background: var(--line); }
@@ -1247,8 +1156,7 @@ body { font-family: var(--sans); font-size: 13px; font-weight: 400; letter-spaci
   .intro h1 { font-size: clamp(29px, 8vw, 35px); }
   .intro-copy { font-size: 12px; line-height: 1.65; }
   .section + .section { margin-top: 25px; }
-  .editorial-heading { margin-bottom: 8px; font-size: 17px; }
-  .update-row, .project-item { padding-block: 7px; }
+  .editorial-heading { margin-bottom: 8px; font-size: 17px; }.project-item { padding-block: 7px; }
   .profile-row { padding-block: 9px; }
   .project-item > p { margin-left: 42px; }
   .site-footer { margin-top: 28px; }
@@ -1533,33 +1441,15 @@ body {
   line-height: 1.35;
   font-weight: 700;
   letter-spacing: -.025em;
-}
-.update-copy strong,
-.project-name-wrap h3,
-.profile-main h3,
-.timeline-content h3,
-.contribution-copy strong {
+}.project-name-wrap h3, .profile-main h3, .timeline-content h3, .contribution-copy strong {
   font-size: 13px;
   line-height: 1.45;
   font-weight: 700;
   letter-spacing: -.015em;
-}
-.update-copy small,
-.project-item > p,
-.profile-subtitle,
-.profile-detail,
-.timeline-role,
-.timeline-description,
-.contribution-copy small {
+}.project-item > p, .profile-subtitle, .profile-detail, .timeline-role, .timeline-description, .contribution-copy small {
   font-size: 11px;
   line-height: 1.6;
-}
-.update-date,
-.project-meta,
-.profile-meta,
-.timeline-tag,
-.quiet-link,
-.source-link {
+}.project-meta, .profile-meta, .timeline-tag, .quiet-link, .source-link {
   font-size: 10px;
 }
 .section + .section {
@@ -1595,12 +1485,8 @@ body {
   .page { width: calc(100% - 30px); }
   .intro h1 { font-size: 27px; }
   .intro-copy { font-size: 12px; }
-}
-
-
-/* Small, friendly brand marks for project and update rows */
-.project-icon,
-.update-mark {
+}/* Small, friendly brand marks for project and update rows */
+.project-icon {
   display: grid;
   place-items: center;
   flex: 0 0 36px;
@@ -1610,28 +1496,19 @@ body {
   border: 1px solid var(--line-soft);
   border-radius: 11px;
   background: var(--surface);
-}
-.project-icon img,
-.update-mark img {
+}.project-icon img {
   display: block;
   width: 25px;
   height: 25px;
   object-fit: contain;
 }
-.project-icon img { width: 27px; height: 27px; }
-.update-mark img { width: 25px; height: 25px; }
-.project-icon,
-.update-mark { color: var(--text); }
-@media (max-width: 600px) {
-  .project-icon,
-  .update-mark {
+.project-icon img { width: 27px; height: 27px; }.project-icon { color: var(--text); }
+@media (max-width: 600px) {.project-icon {
     flex-basis: 34px;
     width: 34px;
     height: 34px;
     border-radius: 10px;
-  }
-  .project-icon img,
-  .update-mark img {
+  }.project-icon img {
     width: 24px;
     height: 24px;
   }
@@ -1683,13 +1560,8 @@ body {
   }
   .profile-logo.cognizant-logo img { width: 33px; }
   .profile-logo.poly-logo img { width: 29px; height: 29px; }
-}
-
-
-/* Edge-to-edge logo tiles. The artwork itself fills the complete icon area. */
-.project-icon,
-.update-mark,
-.profile-logo {
+}/* Edge-to-edge logo tiles. The artwork itself fills the complete icon area. */
+.project-icon, .profile-logo {
   display: block !important;
   flex: 0 0 40px !important;
   width: 40px !important;
@@ -1702,10 +1574,7 @@ body {
   border-radius: 8px !important;
   background: #fff !important;
   box-shadow: none !important;
-}
-.project-icon img,
-.update-mark img,
-.profile-logo img {
+}.project-icon img, .profile-logo img {
   display: block !important;
   width: 100% !important;
   height: 100% !important;
@@ -1721,10 +1590,7 @@ body {
   object-fit: contain !important;
   padding: 2px !important;
 }
-@media (max-width: 600px) {
-  .project-icon,
-  .update-mark,
-  .profile-logo {
+@media (max-width: 600px) {.project-icon, .profile-logo {
     flex-basis: 36px !important;
     width: 36px !important;
     height: 36px !important;
@@ -1874,10 +1740,7 @@ body {
 html[data-theme="light"] {
   --icon-tile: #ffffff;
   --icon-tile-border: #e5e5e5;
-}
-.project-icon,
-.update-mark,
-.profile-logo {
+}.project-icon, .profile-logo {
   display: grid !important;
   place-items: center !important;
   flex: 0 0 40px !important;
@@ -1891,10 +1754,7 @@ html[data-theme="light"] {
   border-radius: 9px !important;
   background: var(--icon-tile) !important;
   box-shadow: none !important;
-}
-.project-icon img,
-.update-mark img,
-.profile-logo img {
+}.project-icon img, .profile-logo img {
   display: block !important;
   width: 100% !important;
   height: 100% !important;
@@ -1921,10 +1781,7 @@ html[data-theme="light"] {
   object-fit: contain !important;
   padding: 4px !important;
 }
-@media (max-width: 600px) {
-  .project-icon,
-  .update-mark,
-  .profile-logo {
+@media (max-width: 600px) {.project-icon, .profile-logo {
     flex-basis: 38px !important;
     width: 38px !important;
     height: 38px !important;
