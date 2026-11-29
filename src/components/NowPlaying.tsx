@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import VanillaTilt from "vanilla-tilt";
 
 type Track = {
   id?: string;
@@ -30,9 +29,8 @@ export default function NowPlaying() {
   const [status, setStatus] = useState<ListeningStatus | null>(null);
   const [history, setHistory] = useState<Track[]>([]);
   const [selected, setSelected] = useState<Track | null>(null);
-  const [motionSupported, setMotionSupported] = useState(false);
-  const [motionEnabled, setMotionEnabled] = useState(false);
   const walletRef = useRef<HTMLDivElement>(null);
+  const pointerRef = useRef<{ id: number; startX: number; startY: number } | null>(null);
 
   useEffect(() => {
     let mounted = true;
@@ -85,29 +83,6 @@ export default function NowPlaying() {
   }, []);
 
   useEffect(() => {
-    setMotionSupported("DeviceOrientationEvent" in window);
-  }, []);
-
-  const toggleMotion = async () => {
-    if (motionEnabled) {
-      setMotionEnabled(false);
-      return;
-    }
-    if (!("DeviceOrientationEvent" in window)) return;
-    try {
-      const OrientationEvent = DeviceOrientationEvent as typeof DeviceOrientationEvent & {
-        requestPermission?: () => Promise<string>;
-      };
-      const permission = typeof OrientationEvent.requestPermission === "function"
-        ? await OrientationEvent.requestPermission()
-        : "granted";
-      setMotionEnabled(permission === "granted");
-    } catch {
-      setMotionEnabled(false);
-    }
-  };
-
-  useEffect(() => {
     if (!selected) return;
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") setSelected(null);
@@ -143,44 +118,52 @@ export default function NowPlaying() {
     };
   }, [selected]);
 
-  useEffect(() => {
+  const resetCard = () => {
     const card = walletRef.current;
-    if (!selected || !card || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!card) return;
+    card.style.transform = "";
+    card.style.setProperty("--light-x", "50%");
+    card.style.setProperty("--light-y", "28%");
+    card.style.setProperty("--light-intensity", ".7");
+  };
 
-    const tiltCard = card as HTMLDivElement & { vanillaTilt?: VanillaTilt };
-    const handleTilt = (event: Event) => {
-      const { percentageX, percentageY } = (event as CustomEvent<{
-        percentageX: number;
-        percentageY: number;
-      }>).detail;
-      card.style.setProperty("--light-x", `${percentageX}%`);
-      card.style.setProperty("--light-y", `${percentageY}%`);
-      card.style.setProperty("--light-intensity", String(0.45 + Math.abs(percentageX - 50) / 100));
-    };
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    pointerRef.current = { id: event.pointerId, startX: event.clientX, startY: event.clientY };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
 
-    card.addEventListener("tiltChange", handleTilt);
-    VanillaTilt.init(tiltCard, {
-      max: 19,
-      speed: 420,
-      perspective: 850,
-      scale: 1.035,
-      glare: true,
-      "max-glare": 0.42,
-      gyroscope: motionEnabled,
-      gyroscopeMinAngleX: -28,
-      gyroscopeMaxAngleX: 28,
-      gyroscopeMinAngleY: -28,
-      gyroscopeMaxAngleY: 28,
-      gyroscopeSamples: 6,
-      transition: true,
-      easing: "cubic-bezier(.03,.98,.52,.99)",
-    });
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!pointerRef.current || pointerRef.current.id !== event.pointerId) return;
+    const card = walletRef.current;
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    const px = Math.max(0, Math.min(100, ((event.clientX - rect.left) / rect.width) * 100));
+    const py = Math.max(0, Math.min(100, ((event.clientY - rect.top) / rect.height) * 100));
+    const ry = Math.max(-16, Math.min(16, ((px / 100) - .5) * 32));
+    const rx = Math.max(-16, Math.min(16, (.5 - py / 100) * 32));
+    card.style.transform = "perspective(1100px) rotateX(" + rx + "deg) rotateY(" + ry + "deg) scale(1.025)";
+    card.style.setProperty("--light-x", px + "%");
+    card.style.setProperty("--light-y", py + "%");
+    card.style.setProperty("--light-intensity", ".9");
+  };
 
-    return () => {
-      card.removeEventListener("tiltChange", handleTilt);
-      tiltCard.vanillaTilt?.destroy();
-    };
-  }, [selected, motionEnabled]);
+  const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    const pointer = pointerRef.current;
+    if (!pointer || pointer.id !== event.pointerId) return;
+    const dx = event.clientX - pointer.startX;
+    const dy = event.clientY - pointer.startY;
+    pointerRef.current = null;
+    if (Math.abs(dx) > 72 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+      const tracks = [current, ...recent].filter((track): track is Track => Boolean(track));
+      const index = tracks.findIndex((track) => trackKey(track) === trackKey(selected!));
+      const next = tracks[index + (dx < 0 ? 1 : -1)];
+      if (next) setSelected(next);
+    }
+    resetCard();
+  };
+
+  const handlePointerCancel = () => { pointerRef.current = null; resetCard(); };
 
   const isPlaying = Boolean(status?.isPlaying && status.track);
   const current = status?.track ?? history[0] ?? null;
@@ -262,23 +245,14 @@ export default function NowPlaying() {
               transition={{ type: "spring", stiffness: 260, damping: 24 }}
             >
               <div className="music-wallet-toolbar">
-                <span>NOW IN YOUR ROTATION</span>
-                <div className="music-wallet-toolbar-actions">
-                  {motionSupported && (
-                    <button
-                      type="button"
-                      className={motionEnabled ? "music-wallet-motion is-active" : "music-wallet-motion"}
-                      onClick={() => void toggleMotion()}
-                      aria-pressed={motionEnabled}
-                    >
-                      <i />{motionEnabled ? "GYRO LIVE" : "ENABLE GYRO"}
-                    </button>
-                  )}
-                  <button type="button" className="music-wallet-close" onClick={() => setSelected(null)} aria-label="Close album card">×</button>
-                </div>
+                <span />
+                <button type="button" className="music-wallet-close" onClick={() => setSelected(null)} aria-label="Close album card">×</button>
               </div>
               <div className="music-wallet-stage">
-                <div className="music-wallet-card" ref={walletRef}>
+                <div className="music-wallet-card" ref={walletRef}
+                  onPointerDown={handlePointerDown} onPointerMove={handlePointerMove}
+                  onPointerUp={handlePointerUp} onPointerCancel={handlePointerCancel}
+                  onLostPointerCapture={handlePointerCancel}>
                   {selected.artwork ? (
                     <img className="music-wallet-image" src={selected.artwork} alt="" />
                   ) : (
@@ -286,23 +260,18 @@ export default function NowPlaying() {
                   )}
                   <div className="music-wallet-vignette" />
                   <div className="music-wallet-topline">
-                    <span className="music-wallet-chip"><i className={isPlaying && current && trackKey(current) === trackKey(selected) ? "music-live-dot is-live" : "music-live-dot"} />{isPlaying && current && trackKey(current) === trackKey(selected) ? "NOW PLAYING" : "IN THE ARCHIVE"}</span>
-                    <span className="music-wallet-index">V · 01</span>
+                    <span className="music-wallet-chip"><i className={isPlaying && current && trackKey(current) === trackKey(selected) ? "music-live-dot is-live" : "music-live-dot"} /></span>
                   </div>
                   <div className="music-wallet-info">
-                    <span className="music-wallet-album">{selected.album || "PERSONAL SOUNDTRACK"}</span>
+                    {selected.album && <span className="music-wallet-album">{selected.album}</span>}
                     <h3>{selected.title}</h3>
                     <p>{selected.artist}</p>
                     <div className="music-wallet-rule" />
-                    <div className="music-wallet-bottom">
-                      <span>VINITH’S LISTENING ROOM</span>
-                      {selected.url && <a href={selected.url} target="_blank" rel="noreferrer" onClick={(event) => event.stopPropagation()}>OPEN TRACK ↗</a>}
-                    </div>
+                    {selected.url && <div className="music-wallet-bottom"><a href={selected.url} target="_blank" rel="noreferrer" onClick={(event) => event.stopPropagation()}>Open track ↗</a></div>}
                   </div>
                   <div className="music-wallet-glass" aria-hidden="true" />
                 </div>
               </div>
-              <p className="music-wallet-caption">A little piece of what’s playing.</p>
             </motion.div>
           </motion.div>
         )}
