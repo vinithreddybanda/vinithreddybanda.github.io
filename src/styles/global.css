@@ -2018,3 +2018,110 @@ html[data-theme="light"] .sun-icon { display: block !important; }
   .music-wallet-info h3 { font-size: clamp(32px, 10vw, 44px); }
   .music-wallet-topline { top: 18px; left: 18px; right: 18px; }
 }
+
+
+/* Album popup: render in document.body, lock the page, and keep the card inside the viewport. */
+.music-wallet-backdrop {
+  position: fixed !important;
+  z-index: 2147483000 !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+  padding: max(12px, env(safe-area-inset-top)) 16px max(12px, env(safe-area-inset-bottom)) !important;
+  background: rgba(8, 8, 8, .72) !important;
+  backdrop-filter: blur(24px) saturate(.82);
+  -webkit-backdrop-filter: blur(24px) saturate(.82);
+  touch-action: none;
+}
+.music-wallet-dialog {
+  width: min(100%, 470px) !important;
+  max-width: 470px !important;
+  max-height: 100% !important;
+  min-height: 0 !important;
+  display: grid !important;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  justify-items: center;
+  align-content: center;
+  gap: 0;
+  margin: 0 !important;
+  overflow: visible !important;
+  perspective: 1200px;
+}
+.music-wallet-toolbar {
+  width: min(100%, 410px);
+  padding: 0 2px 10px !important;
+}
+.music-wallet-stage {
+  display: grid !important;
+  width: 100%;
+  min-height: 0 !important;
+  place-items: center !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  perspective: 1200px;
+}
+.music-wallet-card {
+  position: relative;
+  width: min(88vw, 410px, calc((100dvh - 112px) * .78)) !important;
+  height: auto !important;
+  max-height: calc(100dvh - 112px) !important;
+  aspect-ratio: .78 !important;
+  flex: none !important;
+  overflow: hidden !important;
+  border-radius: 22px !important;
+  transform-style: preserve-3d;
+  touch-action: pan-y;
+  box-shadow: 0 32px 100px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.1);
+}
+.music-wallet-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translateZ(0) scale(1.015);
+}
+.music-wallet-vignette {
+  background: linear-gradient(180deg, rgba(0,0,0,.12), transparent 36%, rgba(0,0,0,.1) 52%, rgba(0,0,0,.86) 100%);
+}
+.music-wallet-topline { top: 19px; left: 19px; right: 19px; transform: translateZ(35px); }
+.music-wallet-info { right: 20px; bottom: 21px; left: 20px; transform: translateZ(52px); }
+.music-wallet-info h3 { font-size: clamp(28px, 7vw, 46px); }
+.music-wallet-rule { margin: 17px 0 12px; }
+.music-wallet-glass { pointer-events: none; }
+.music-wallet-caption {
+  width: 100%;
+  margin: 0 !important;
+  padding-top: 10px;
+  text-align: center;
+  flex: none;
+}
+@media (max-height: 620px) {
+  .music-wallet-toolbar { padding-bottom: 6px !important; }
+  .music-wallet-card { width: min(78vw, 360px, calc((100dvh - 88px) * .78)) !important; }
+  .music-wallet-caption { padding-top: 6px; }
+  .music-wallet-topline { top: 13px; left: 14px; right: 14px; }
+  .music-wallet-info { right: 15px; bottom: 15px; left: 15px; }
+  .music-wallet-rule { margin: 11px 0 8px; }
+}
+@media (max-width: 600px) {
+  .music-wallet-backdrop {
+    padding: max(10px, env(safe-area-inset-top)) 12px max(10px, env(safe-area-inset-bottom)) !important;
+  }
+  .music-wallet-dialog { width: 100% !important; }
+  .music-wallet-toolbar { width: min(100%, 390px); }
+  .music-wallet-card {
+    width: min(88vw, 390px, calc((100dvh - 112px) * .78)) !important;
+    border-radius: 19px !important;
+  }
+  .music-wallet-info { right: 16px; bottom: 17px; left: 16px; }
+  .music-wallet-info h3 { font-size: clamp(27px, 8vw, 39px); }
+  .music-wallet-topline { top: 15px; left: 15px; right: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .music-wallet-card { transition: none !important; }
+}
