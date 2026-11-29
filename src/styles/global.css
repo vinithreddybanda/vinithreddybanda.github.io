@@ -116,7 +116,7 @@ button { color: inherit; font: inherit; }
 .dock-button { display: grid; width: 25px; height: 25px; padding: 0; place-items: center; border: 0; background: transparent; color: var(--text); cursor: pointer; transition: transform .2s ease, color .2s ease; }
 .dock-button:hover { color: var(--accent); transform: translateY(-2px); }
 .dock-button svg { display: block; width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.brand-button .dock-brand-icon { display: block; width: 24px; height: 24px; background: currentColor; -webkit-mask: url("https://api.iconify.design/tabler/butterfly.svg") center / contain no-repeat; mask: url("https://api.iconify.design/tabler/butterfly.svg") center / contain no-repeat; }
+.brand-button .dock-brand-icon { display: block; width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.8; }
 .sun-icon { display: none !important; }
 html[data-theme="light"] .moon-icon { display: none; }
 html[data-theme="light"] .sun-icon { display: block !important; }
