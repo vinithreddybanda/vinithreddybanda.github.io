@@ -2125,3 +2125,6 @@ html[data-theme="light"] .sun-icon { display: block !important; }
 @media (prefers-reduced-motion: reduce) {
   .music-wallet-card { transition: none !important; }
 }
+
+/* The tilt surface is interactive, never a scroll container. */
+.music-wallet-card { touch-action: none !important; }
