@@ -123,53 +123,44 @@ export default function NowPlaying() {
       transition={{ duration: 0.45, ease: "easeOut" }}
     >
       {current ? (
-        <div className="music-showcase">
-          <button
-            className="music-feature-card"
-            type="button"
-            onClick={() => setSelected(current)}
-            aria-label={`Open details for ${current.title} by ${current.artist}`}
-          >
-            {current.artwork ? (
-              <img className="music-feature-image" src={current.artwork} alt="" loading="eager" />
-            ) : (
-              <span className="music-feature-fallback" aria-hidden="true">{current.title.slice(0, 1).toUpperCase()}</span>
-            )}
-            <span className="music-feature-shade" />
-            <span className="music-feature-topline">
-              <span className="music-live-label"><i className={isPlaying ? "music-live-dot is-live" : "music-live-dot"} />{isPlaying ? "LISTENING NOW" : "LAST PLAYED"}</span>
-              <span className="music-open-mark" aria-hidden="true">↗</span>
-            </span>
-            <span className="music-feature-copy">
-              <span className="music-feature-kicker">{current.album || "ON REPEAT, LATELY"}</span>
-              <strong>{current.title}</strong>
-              <span>{current.artist}</span>
-            </span>
-            <span className="music-feature-hint">TAP TO OPEN THE ALBUM CARD</span>
-          </button>
-
-          {recent.length > 0 && (
-            <div className="music-history">
-              <div className="music-history-heading">RECENTLY PLAYED <span>· {recent.length}</span></div>
-              {recent.map((track) => (
-                <button className="music-history-row" key={trackKey(track)} type="button" onClick={() => setSelected(track)}>
-                  <span className="music-history-art">
-                    {track.artwork ? <img src={track.artwork} alt="" loading="lazy" /> : <span>{track.title.slice(0, 1).toUpperCase()}</span>}
+        <div className="listening-list">
+          {[current, ...recent].map((track, index) => {
+            const active = index === 0 && isPlaying;
+            return (
+              <button
+                className={`listening-row ${index === 0 ? "listening-current" : "listening-history-row"}`}
+                key={trackKey(track)}
+                type="button"
+                onClick={() => setSelected(track)}
+                aria-label={`Open album card for ${track.title} by ${track.artist}`}
+              >
+                <span className="album-art">
+                  {track.artwork ? <img src={track.artwork} alt="" loading={index === 0 ? "eager" : "lazy"} /> : <span>{track.title.slice(0, 1).toUpperCase()}</span>}
+                  {active && <span className="art-playing-mark" aria-hidden="true">♫</span>}
+                </span>
+                <span className="listening-details">
+                  <span className="listening-state">
+                    <i className={active ? "playing-indicator active" : "playing-indicator"} />
+                    {index === 0 ? (active ? "NOW PLAYING" : "LAST PLAYED") : index === 1 ? "PREVIOUS" : "EARLIER"}
                   </span>
-                  <span className="music-history-copy"><strong>{track.title}</strong><small>{track.artist}</small></span>
-                  <span className="music-history-arrow" aria-hidden="true">↗</span>
-                </button>
-              ))}
-            </div>
-          )}
+                  <strong>{track.title}</strong>
+                  <span className="listening-artist">{track.artist}{track.album ? ` · ${track.album}` : ""}</span>
+                </span>
+                <span className="listening-action">
+                  {active && <span className="equalizer" aria-label="Playing"><i /><i /><i /><i /></span>}
+                  <span className="music-row-open" aria-hidden="true">↗</span>
+                </span>
+              </button>
+            );
+          })}
         </div>
       ) : (
         <div className="listening-empty">
-          <div className="music-empty-art" aria-hidden="true">♫</div>
+          <div className="album-art album-empty"><span>♪</span></div>
           <div className="listening-details">
-            <div className="listening-state">YOUR LISTENING SPACE</div>
+            <div className="listening-state">LISTENING</div>
             <strong>Nothing playing right now</strong>
-            <span className="listening-artist">The next track will find its place here.</span>
+            <span className="listening-artist">Your current track will appear here.</span>
           </div>
         </div>
       )}
