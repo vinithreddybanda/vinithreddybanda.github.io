@@ -30,6 +30,8 @@ export default function NowPlaying() {
   const [status, setStatus] = useState<ListeningStatus | null>(null);
   const [history, setHistory] = useState<Track[]>([]);
   const [selected, setSelected] = useState<Track | null>(null);
+  const [motionSupported, setMotionSupported] = useState(false);
+  const [motionEnabled, setMotionEnabled] = useState(false);
   const walletRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -83,6 +85,29 @@ export default function NowPlaying() {
   }, []);
 
   useEffect(() => {
+    setMotionSupported("DeviceOrientationEvent" in window);
+  }, []);
+
+  const toggleMotion = async () => {
+    if (motionEnabled) {
+      setMotionEnabled(false);
+      return;
+    }
+    if (!("DeviceOrientationEvent" in window)) return;
+    try {
+      const OrientationEvent = DeviceOrientationEvent as typeof DeviceOrientationEvent & {
+        requestPermission?: () => Promise<string>;
+      };
+      const permission = typeof OrientationEvent.requestPermission === "function"
+        ? await OrientationEvent.requestPermission()
+        : "granted";
+      setMotionEnabled(permission === "granted");
+    } catch {
+      setMotionEnabled(false);
+    }
+  };
+
+  useEffect(() => {
     if (!selected) return;
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") setSelected(null);
@@ -123,20 +148,39 @@ export default function NowPlaying() {
     if (!selected || !card || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const tiltCard = card as HTMLDivElement & { vanillaTilt?: VanillaTilt };
+    const handleTilt = (event: Event) => {
+      const { percentageX, percentageY } = (event as CustomEvent<{
+        percentageX: number;
+        percentageY: number;
+      }>).detail;
+      card.style.setProperty("--light-x", `${percentageX}%`);
+      card.style.setProperty("--light-y", `${percentageY}%`);
+      card.style.setProperty("--light-intensity", String(0.45 + Math.abs(percentageX - 50) / 100));
+    };
+
+    card.addEventListener("tiltChange", handleTilt);
     VanillaTilt.init(tiltCard, {
-      max: 7,
-      speed: 650,
-      perspective: 1200,
-      scale: 1.015,
+      max: 19,
+      speed: 420,
+      perspective: 850,
+      scale: 1.035,
       glare: true,
-      "max-glare": 0.13,
-      gyroscope: false,
+      "max-glare": 0.42,
+      gyroscope: motionEnabled,
+      gyroscopeMinAngleX: -28,
+      gyroscopeMaxAngleX: 28,
+      gyroscopeMinAngleY: -28,
+      gyroscopeMaxAngleY: 28,
+      gyroscopeSamples: 6,
       transition: true,
       easing: "cubic-bezier(.03,.98,.52,.99)",
     });
 
-    return () => tiltCard.vanillaTilt?.destroy();
-  }, [selected]);
+    return () => {
+      card.removeEventListener("tiltChange", handleTilt);
+      tiltCard.vanillaTilt?.destroy();
+    };
+  }, [selected, motionEnabled]);
 
   const isPlaying = Boolean(status?.isPlaying && status.track);
   const current = status?.track ?? history[0] ?? null;
@@ -219,7 +263,19 @@ export default function NowPlaying() {
             >
               <div className="music-wallet-toolbar">
                 <span>NOW IN YOUR ROTATION</span>
-                <button type="button" className="music-wallet-close" onClick={() => setSelected(null)} aria-label="Close album card">×</button>
+                <div className="music-wallet-toolbar-actions">
+                  {motionSupported && (
+                    <button
+                      type="button"
+                      className={motionEnabled ? "music-wallet-motion is-active" : "music-wallet-motion"}
+                      onClick={() => void toggleMotion()}
+                      aria-pressed={motionEnabled}
+                    >
+                      <i />{motionEnabled ? "GYRO LIVE" : "ENABLE GYRO"}
+                    </button>
+                  )}
+                  <button type="button" className="music-wallet-close" onClick={() => setSelected(null)} aria-label="Close album card">×</button>
+                </div>
               </div>
               <div className="music-wallet-stage">
                 <div className="music-wallet-card" ref={walletRef}>
