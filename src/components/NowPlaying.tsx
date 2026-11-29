@@ -95,19 +95,26 @@ export default function NowPlaying() {
     if (!selected) return;
 
     const body = document.body;
+    const root = document.documentElement;
     const previousOverflow = body.style.overflow;
     const previousOverscroll = body.style.overscrollBehavior;
     const previousPaddingRight = body.style.paddingRight;
+    const previousRootOverflow = root.style.overflow;
+    const previousRootOverscroll = root.style.overscrollBehavior;
     const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
 
     body.style.overflow = "hidden";
     body.style.overscrollBehavior = "none";
+    root.style.overflow = "hidden";
+    root.style.overscrollBehavior = "none";
     if (scrollbarWidth > 0) body.style.paddingRight = `${scrollbarWidth}px`;
 
     return () => {
       body.style.overflow = previousOverflow;
       body.style.overscrollBehavior = previousOverscroll;
       body.style.paddingRight = previousPaddingRight;
+      root.style.overflow = previousRootOverflow;
+      root.style.overscrollBehavior = previousRootOverscroll;
     };
   }, [selected]);
 
