@@ -4,11 +4,11 @@ import CommitCanvas from "../components/CommitCanvas";
 import "../styles/global.css";
 
 const projects = [
-  { logo: "/images/simpmusic-icon.png", logoAlt: "SimpMusic app logo", name: "SimpMusic", description: "An open-source Android music player. I work on playback, search reliability and the details that make the listening experience feel coherent.", detail: "Android · Open source", href: "https://github.com/vinithreddybanda/SimpMusic" },
-  { logo: "https://raw.githubusercontent.com/vinithreddybanda/WhatsapStatusSaver/master/metadata/en-US/images/icon.png", logoAlt: "WhatsApp Status Saver app logo", name: "WhatsApp Status Saver", description: "A media-first Android gallery for browsing, saving and sharing statuses, with natural image sizing and fast interactions.", detail: "Android · 29 stars", href: "https://github.com/vinithreddybanda/WhatsapStatusSaver" },
-  { logo: "https://cdn.simpleicons.org/discord/5865F2", logoAlt: "Discord logo", name: "Saturn", description: "A Rust-powered Discord bot for cross-server communication, keeping messages, edits, reactions and media in sync.", detail: "Rust · Discord", href: "https://github.com/vinithreddybanda/saturn" },
-  { logo: "https://raw.githubusercontent.com/vinithreddybanda/journalai/main/public/logo.png", logoAlt: "Journal AI logo", name: "Journal AI", description: "An AI-assisted journaling project built with Supabase and Groq, alongside a containerized deployment workflow.", detail: "Next.js · AI · DevOps", href: "https://github.com/vinithreddybanda/journalai" },
-  { logo: "https://cdn.simpleicons.org/deepgram/13EF93", logoAlt: "Deepgram logo", name: "LiveVoiceX", description: "A real-time multilingual voice experience built with React, TypeScript and Deepgram speech recognition.", detail: "React · Real time", href: "https://github.com/vinithreddybanda/livevoicex" },
+  { logo: "/images/simpmusic-icon.png", logoAlt: "SimpMusic app logo", name: "SimpMusic", description: "An open-source Android music player. I work on playback, search reliability and the details that make the listening experience feel coherent.", detail: "Android, open source", href: "https://github.com/vinithreddybanda/SimpMusic" },
+  { logo: "https://raw.githubusercontent.com/vinithreddybanda/WhatsapStatusSaver/master/metadata/en-US/images/icon.png", logoAlt: "WhatsApp Status Saver app logo", name: "WhatsApp Status Saver", description: "A media-first Android gallery for browsing, saving and sharing statuses, with natural image sizing and fast interactions.", detail: "Android, 29 stars", href: "https://github.com/vinithreddybanda/WhatsapStatusSaver" },
+  { logo: "https://cdn.simpleicons.org/discord/5865F2", logoAlt: "Discord logo", name: "Saturn", description: "A Rust-powered Discord bot for cross-server communication, keeping messages, edits, reactions and media in sync.", detail: "Rust, Discord", href: "https://github.com/vinithreddybanda/saturn" },
+  { logo: "https://raw.githubusercontent.com/vinithreddybanda/journalai/main/public/logo.png", logoAlt: "Journal AI logo", name: "Journal AI", description: "An AI-assisted journaling project built with Supabase and Groq, alongside a containerized deployment workflow.", detail: "Next.js, AI, DevOps", href: "https://github.com/vinithreddybanda/journalai" },
+  { logo: "https://cdn.simpleicons.org/deepgram/13EF93", logoAlt: "Deepgram logo", name: "LiveVoiceX", description: "A real-time multilingual voice experience built with React, TypeScript and Deepgram speech recognition.", detail: "React, real time", href: "https://github.com/vinithreddybanda/livevoicex" },
 ];
 ---
 <!doctype html>
@@ -27,13 +27,13 @@ const projects = [
   <body>
     <main class="page" id="top">
       <header class="site-header reveal">
-        <a class="wordmark" href="#top" aria-label="Vinith Reddy Banda, home">VRB<span>.</span></a>
+        <a class="wordmark" href="#top" aria-label="Vinith Reddy Banda, home">VRB</a>
         <nav class="top-nav" aria-label="Main navigation">
           <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a>
         </nav>
       </header>
       <section class="intro reveal">
-        <p class="eyebrow">SOFTWARE ENGINEER <span>·</span> HYDERABAD, INDIA</p>
+        <p class="eyebrow">SOFTWARE ENGINEER BASED IN HYDERABAD, INDIA</p>
         <h1>Building useful things.<br /><span>Making them feel right.</span></h1>
         <p class="hero-copy">I’m Vinith, an engineer working across Android, web and developer tooling. I like getting deep into unfamiliar systems, improving the details and turning rough ideas into software people enjoy using.</p>
         <div class="hero-links">
@@ -43,15 +43,15 @@ const projects = [
         </div>
       </section>
       <section class="section reveal" id="activity">
-        <div class="section-heading"><div><p class="section-index">01 / ACTIVITY</p><h2>Work in progress</h2></div><a class="section-link" href="https://github.com/vinithreddybanda" target="_blank" rel="noreferrer">GitHub profile ↗</a></div>
+        <div class="section-heading"><div><h2>Work in progress</h2></div><a class="section-link" href="https://github.com/vinithreddybanda" target="_blank" rel="noreferrer">GitHub profile ↗</a></div>
         <CommitCanvas client:load />
       </section>
       <section class="section reveal" id="projects">
-        <div class="section-heading"><div><p class="section-index">02 / SELECTED WORK</p><h2>Projects</h2></div><a class="section-link" href="https://github.com/vinithreddybanda?tab=repositories" target="_blank" rel="noreferrer">All repositories ↗</a></div>
+        <div class="section-heading"><div><h2>Projects</h2></div><a class="section-link" href="https://github.com/vinithreddybanda?tab=repositories" target="_blank" rel="noreferrer">All repositories ↗</a></div>
         <div class="projects-list">
           {projects.map((project, index) => (
             <article class="project-row">
-              <span class="project-number">{String(index + 1).padStart(2, "0")}</span>
+              
               <span class="project-icon"><img src={project.logo} alt={project.logoAlt} loading="lazy" /></span>
               <div class="project-content">
                 <div class="project-title-line"><h3><a href={project.href} target="_blank" rel="noreferrer">{project.name}</a></h3><a class="project-open" href={project.href} target="_blank" rel="noreferrer" aria-label="Open project on GitHub">↗</a></div>
@@ -62,7 +62,7 @@ const projects = [
         </div>
       </section>
       <section class="section reveal" id="experience">
-        <div class="section-heading"><div><p class="section-index">03 / EXPERIENCE</p><h2>Where I work</h2></div></div>
+        <div class="section-heading"><div><h2>Where I work</h2></div></div>
         <article class="experience-entry">
           <span class="entry-mark cognizant-mark"><img src="https://wsrv.nl/?url=upload.wikimedia.org%2Fwikipedia%2Fcommons%2F4%2F43%2FCognizant_logo_2022.svg&output=png&w=256&h=256&fit=cover&a=left" alt="Cognizant logo" loading="lazy" /></span>
           <div class="entry-main">
@@ -77,7 +77,7 @@ const projects = [
         </article>
       </section>
       <section class="section reveal" id="education">
-        <div class="section-heading"><div><p class="section-index">04 / EDUCATION</p><h2>Learning</h2></div></div>
+        <div class="section-heading"><div><h2>Learning</h2></div></div>
         <div class="education-list">
           <a class="education-entry" href="https://www.cbit.ac.in/" target="_blank" rel="noreferrer">
             <span class="entry-mark"><img src="https://wsrv.nl/?url=www.cbit.ac.in%2Fwp-content%2Fuploads%2F2023%2F09%2FCBIT-LOGO.png&output=png&w=256&h=256&fit=cover&a=left" alt="CBIT emblem" loading="lazy" /></span>
@@ -92,11 +92,11 @@ const projects = [
         </div>
       </section>
       <section class="section reveal" id="listening">
-        <div class="section-heading"><div><p class="section-index">05 / CURRENT ROTATION</p><h2>On repeat</h2></div></div>
+        <div class="section-heading"><div><h2>On repeat</h2></div></div>
         <NowPlaying client:load />
       </section>
       <footer class="site-footer reveal" id="contact">
-        <div class="footer-top"><div><p class="section-index">HAVE SOMETHING INTERESTING?</p><h2>Let’s make it happen.</h2></div><a class="contact-link" href="mailto:vinithreddybanda@gmail.com">Get in touch <span>↗</span></a></div>
+        <div class="footer-top"><div><h2>Let’s make it happen.</h2></div><a class="contact-link" href="mailto:vinithreddybanda@gmail.com">Get in touch <span>↗</span></a></div>
         <div class="footer-bottom"><span>© {new Date().getFullYear()} Vinith Reddy Banda</span><div><a href="https://github.com/vinithreddybanda" target="_blank" rel="noreferrer">GitHub</a><a href="https://www.linkedin.com/in/vinithreddybanda/" target="_blank" rel="noreferrer">LinkedIn</a><a href="#top">Back to top ↑</a></div></div>
       </footer>
     </main>
