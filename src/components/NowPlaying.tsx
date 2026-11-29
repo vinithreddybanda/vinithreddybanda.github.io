@@ -267,7 +267,7 @@ export default function NowPlaying() {
                     <h3>{selected.title}</h3>
                     <p>{selected.artist}</p>
                     <div className="music-wallet-rule" />
-                    {selected.url && <div className="music-wallet-bottom"><a href={selected.url} target="_blank" rel="noreferrer" onClick={(event) => event.stopPropagation()}>Open track ↗</a></div>}
+                    {selected.url && <div className="music-wallet-bottom"><a href={selected.url} target="_blank" rel="noreferrer" onClick={(event) => event.stopPropagation()}>↗</a></div>}
                   </div>
                   <div className="music-wallet-glass" aria-hidden="true" />
                 </div>
