@@ -2335,3 +2335,23 @@ body.menu-open { overflow:hidden; }
  .menu-links { column-gap:16px; }
 }
 @media (prefers-reduced-motion:reduce) { .reveal { opacity:1; transform:none; } }
+
+
+/* Remove decorative indexing and let spacing create structure */
+.eyebrow { letter-spacing:.08em; }
+.section-index { display:none; }
+.project-row { border:0; }
+.project-row:last-child { border:0; }
+.project-row { grid-template-columns:48px minmax(0,1fr); }
+.experience-entry,.education-entry { border:0; }
+.education-list { border:0; }
+.site-footer { border:0; }
+.footer-bottom { border:0; }
+.commit-canvas { border:0; background:var(--surface); }
+.dock { border-color:transparent; box-shadow:0 12px 42px rgba(0,0,0,.22); }
+@media (max-width:640px) {
+ .project-row { grid-template-columns:40px minmax(0,1fr); }
+}
+@media (max-width:380px) {
+ .project-row { grid-template-columns:36px minmax(0,1fr); }
+}
