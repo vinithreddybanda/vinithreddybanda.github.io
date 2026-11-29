@@ -94,7 +94,8 @@ export default function NowPlaying() {
     const card = walletRef.current;
     if (!selected || !card || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    VanillaTilt.init(card, {
+    const tiltCard = card as HTMLDivElement & { vanillaTilt?: VanillaTilt };
+    VanillaTilt.init(tiltCard, {
       max: 7,
       speed: 650,
       perspective: 1200,
@@ -106,7 +107,7 @@ export default function NowPlaying() {
       easing: "cubic-bezier(.03,.98,.52,.99)",
     });
 
-    return () => card.vanillaTilt?.destroy();
+    return () => tiltCard.vanillaTilt?.destroy();
   }, [selected]);
 
   const isPlaying = Boolean(status?.isPlaying && status.track);
