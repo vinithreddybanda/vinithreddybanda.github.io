@@ -198,23 +198,52 @@ const projects = [
       const savedTheme = localStorage.getItem("vinith-theme");
       if (savedTheme === "light" || savedTheme === "dark") applyTheme(savedTheme);
 
-      const changeTheme = () => {
+      const TURN = {
+        look: "band" as const,
+        gather: 620,
+        hold: 1,
+        strike: 1,
+        snap: 440,
+        release: 220,
+        run: 2700,
+        tight: 28,
+        curve: 0.12,
+        alpha: 1.1,
+        brightness: 1.15,
+        dim: 1.15,
+        swell: 0.15,
+        tones: 0,
+        soft: 1.2,
+        dusk: 0.09,
+      };
+      const PALETTE = {
+        dark: { a: [0.6845, 0.4668, 0.5485], b: [0.3523, 0.3275, 0.4449], c: [0.5, 0.5, 0.5], d: [0.8777, 0.2144, 0.525] },
+        light: { a: [0.2145, 0.5587, 0.8347], b: [0.258, 0.2285, 0.173], c: [0.5, 0.5, 0.5], d: [0.3511, 0.9302, 0.6401] },
+      };
+      const changeTheme = async () => {
         const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
         const commit = () => applyTheme(nextTheme);
-        const transitionDocument = document as Document & {
-          startViewTransition?: (callback: () => void) => { ready: Promise<void> };
-        };
-
-        if (!transitionDocument.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
           commit();
           return;
         }
-
-        const buttonRect = themeButton.getBoundingClientRect();
-        root.style.setProperty("--theme-sweep-x", `${buttonRect.left + buttonRect.width / 2}px`);
-        root.style.setProperty("--theme-sweep-y", `${buttonRect.top + buttonRect.height / 2}px`);
-        const transition = transitionDocument.startViewTransition(commit);
-        transition.ready.catch(() => commit());
+        try {
+          const { sweepFrom, sweepPage } = await import("../components/liquid-glass/glass-sweep");
+          const { at, keep, above } = sweepFrom(themeButton, "center");
+          const played = sweepPage({
+            at,
+            keep,
+            above,
+            from: "top",
+            colors: null,
+            tune: { ...TURN, palette: PALETTE[nextTheme] },
+            work: Promise.resolve(),
+            change: commit,
+          });
+          if (!played) commit();
+        } catch {
+          commit();
+        }
       };
       themeButton?.addEventListener("click", changeTheme);
 
