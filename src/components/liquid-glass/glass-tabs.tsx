@@ -16,11 +16,11 @@
 // change `highlightClassName` to recolour the lens. COPY VERBATIM. MIT.
 
 import { SegmentedControl, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
-import type { ReactNode } from 'react'
+import type { ReactElement, ReactNode } from 'react'
 
 import { GlassLens } from './glass-lens'
 
-export type GlassTabOption<T extends string> = { value: T; label: ReactNode; icon?: ReactNode; 'aria-label'?: string }
+export type GlassTabOption<T extends string> = { value: T; label: ReactNode; icon?: ReactNode; 'aria-label'?: string; className?: string; render?: (item: ReactElement) => ReactNode }
 
 export type GlassTabsProps<T extends string> = {
   options: readonly GlassTabOption<T>[]
@@ -78,7 +78,7 @@ export function GlassTabs<T extends string>({
       <GlassLens value={value} orientation={orientation} />
       {options.map((o) => {
         const selected = o.value === value
-        return (
+        const item = (
           <SegmentedControlItem
             key={o.value}
             value={o.value}
@@ -87,7 +87,7 @@ export function GlassTabs<T extends string>({
               selected
                 ? 'text-neutral-900 dark:text-white [[data-glass-traveling]_&]:text-neutral-500 dark:[[data-glass-traveling]_&]:text-neutral-400'
                 : 'text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white'
-            }`}
+            } ${o.className ?? ''}`}
           >
             {selected && (
               <span
@@ -100,6 +100,7 @@ export function GlassTabs<T extends string>({
             {o.label !== undefined && o.label !== null && o.label !== '' && <span className="relative z-20">{o.label}</span>}
           </SegmentedControlItem>
         )
+        return o.render ? o.render(item) : item
       })}
     </SegmentedControl>
   )
