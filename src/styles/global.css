@@ -2308,3 +2308,9 @@ html[data-theme="dark"] .liquid-dock [data-glass-highlight] { background: rgba(2
     animation: none !important;
   }
 }
+
+/* Never expose the flat dock highlight while the full-page theme sweep is in flight. */
+.liquid-dock[data-theme-changing] [data-glass-highlight] {
+  opacity: 0 !important;
+  transition: none !important;
+}
