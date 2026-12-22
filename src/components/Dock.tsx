@@ -47,6 +47,7 @@ export default function Dock() {
         onClick={() => setValue("home")}
         aria-label="Back to home"
       >
+        {value === "home" && <span data-glass-highlight className="liquid-dock-highlight" aria-hidden="true" />}
         <HomeMark />
         <span>Home</span>
       </a>
@@ -59,6 +60,7 @@ export default function Dock() {
         onClick={() => setValue("theme")}
         aria-label="Switch color theme"
       >
+        {value === "theme" && <span data-glass-highlight className="liquid-dock-highlight" aria-hidden="true" />}
         <ThemeMark />
         <span>Appearance</span>
       </button>
@@ -72,6 +74,7 @@ export default function Dock() {
         onClick={() => setValue("menu")}
         aria-label="Open navigation"
       >
+        {value === "menu" && <span data-glass-highlight className="liquid-dock-highlight" aria-hidden="true" />}
         <MenuMark />
         <span>Menu</span>
       </button>
