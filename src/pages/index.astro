@@ -237,9 +237,15 @@ const projects = [
         observer.observe(root);
       };
 
+      const dock = document.querySelector<HTMLElement>(".liquid-dock");
+      const clearThemeChanging = () => {
+        delete dock?.dataset.themeChanging;
+      };
+
       const changeTheme = async () => {
         if (themeChanging) return;
         themeChanging = true;
+        dock?.setAttribute("data-theme-changing", "");
         const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
         const commit = () => {
           applyTheme(nextTheme);
@@ -247,6 +253,7 @@ const projects = [
         };
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
           commit();
+          clearThemeChanging();
           themeChanging = false;
           return;
         }
@@ -265,12 +272,14 @@ const projects = [
           });
           if (!played) {
             commit();
+            clearThemeChanging();
             themeChanging = false;
           } else {
-            window.setTimeout(() => { themeChanging = false; }, 3900);
+            window.setTimeout(() => { clearThemeChanging(); themeChanging = false; }, 3900);
           }
         } catch {
           commit();
+          clearThemeChanging();
           themeChanging = false;
         }
       };
