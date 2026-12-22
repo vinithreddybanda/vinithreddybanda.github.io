@@ -55,12 +55,9 @@ export default function Dock() {
         className="liquid-dock-tab"
         id="theme-toggle"
         type="button"
-        role="tab"
-        aria-selected={value === "theme"}
-        onClick={() => setValue("theme")}
+        onClick={() => undefined}
         aria-label="Switch color theme"
       >
-        {value === "theme" && <span data-glass-highlight className="liquid-dock-highlight" aria-hidden="true" />}
         <ThemeMark />
         <span>Appearance</span>
       </button>
