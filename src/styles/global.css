@@ -2278,7 +2278,7 @@ html[data-theme="light"] .sun-icon { display: block !important; }
 .liquid-dock-tab .dock-sun { display: none; }
 html[data-theme="light"] .liquid-dock-tab .dock-moon { display: none; }
 html[data-theme="light"] .liquid-dock-tab .dock-sun { display: block; }
-.liquid-dock [data-glass-highlight] { background: rgba(255,255,255,.34); }
+.liquid-dock [data-glass-highlight] { position: absolute; inset: 0; border-radius: inherit; background: rgba(255,255,255,.34); }
 html[data-theme="dark"] .liquid-dock [data-glass-highlight] { background: rgba(255,255,255,.13); }
 @media (max-width: 520px) {
   .liquid-dock { bottom: max(14px, env(safe-area-inset-bottom)); gap: 1px; padding: 5px; }
