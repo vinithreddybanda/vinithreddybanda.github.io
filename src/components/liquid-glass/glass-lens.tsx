@@ -496,6 +496,25 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
     syncRef.current = sync
     sync(false)
 
+    // Theme changes do not change the selected tab value. Re-read the highlight and
+    // selected label colours anyway, or the canvas can briefly keep the old theme's white.
+    const themeObserver = new MutationObserver(() => {
+      const highlight = root.querySelector<HTMLElement>('[data-glass-highlight]')
+      const option = highlight?.parentElement
+      if (highlight && option) {
+        const next = engine.resolveColor(getComputedStyle(highlight).backgroundColor)
+        color = [next[0], next[1], next[2]]
+        selectedColor = getComputedStyle(option).color
+        const s = engine.resolveColor(surfaceColorOf(root.parentElement))
+        surface = [s[0], s[1], s[2]]
+        const t = engine.resolveColor(getComputedStyle(root).backgroundColor)
+        track = [lerp(s[0], t[0], t[3]), lerp(s[1], t[1], t[3]), lerp(s[2], t[2], t[3])]
+      }
+      view.dirty = true
+      engine.wake()
+    })
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+
     // Press, drag, release. The pointer is not captured: a tap still clicks the option.
     let downX = 0
     let downY = 0
@@ -639,6 +658,7 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
       clearTimeout(graceTimer)
       fade?.cancel()
       root.style.touchAction = touchAction
+      themeObserver.disconnect()
       syncRef.current = null
       delete root.dataset.glassMoving
       delete root.dataset.glassTraveling
