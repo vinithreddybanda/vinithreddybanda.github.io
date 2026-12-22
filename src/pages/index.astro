@@ -165,28 +165,9 @@ const projects = [
 
     <Dock client:load />
 
-    <div class="menu-backdrop" id="menu-backdrop" hidden>
-      <div class="menu-sheet" role="dialog" aria-modal="true" aria-label="Navigation">
-        <div class="sheet-handle"></div>
-        <div class="menu-group"><h3>Navigation</h3>
-          <a href="#top"><span class="menu-icon">⌂</span>Home<span class="menu-chevron">›</span></a>
-          <a href="#projects"><span class="menu-icon">⌘</span>Projects<span class="menu-chevron">›</span></a>
-          <a href="#experience"><span class="menu-icon">▣</span>Experience<span class="menu-chevron">›</span></a>
-          <a href="#education"><span class="menu-icon">⌂</span>Education<span class="menu-chevron">›</span></a>
-        </div>
-        <div class="menu-group"><h3>Elsewhere</h3>
-          <a href="https://github.com/vinithreddybanda" target="_blank" rel="noreferrer"><span class="menu-icon">◉</span>GitHub<span class="menu-external">↗</span></a>
-          <a href="https://www.linkedin.com/in/vinithreddybanda/" target="_blank" rel="noreferrer"><span class="menu-icon">in</span>LinkedIn<span class="menu-external">↗</span></a>
-          <a href="mailto:vinithreddybanda@gmail.com"><span class="menu-icon">✉</span>Email<span class="menu-external">↗</span></a>
-        </div>
-      </div>
-    </div>
-
     <script>
       const root = document.documentElement;
       const themeButton = document.getElementById("theme-toggle")!;
-      const menuButton = document.getElementById("menu-toggle")!;
-      const backdrop = document.getElementById("menu-backdrop")!;
       const metaTheme = document.querySelector('meta[name="theme-color"]');
 
       let themeChanging = false;
@@ -289,29 +270,6 @@ const projects = [
         }
       };
       themeButton?.addEventListener("click", changeTheme);
-
-      const closeMenu = () => {
-        backdrop.hidden = true;
-        menuButton?.setAttribute("aria-expanded", "false");
-        document.body.classList.remove("menu-open");
-      };
-      const openMenu = () => {
-        backdrop.hidden = false;
-        menuButton?.setAttribute("aria-expanded", "true");
-        document.body.classList.add("menu-open");
-      };
-
-      menuButton?.addEventListener("click", () => {
-        if (backdrop.hidden) openMenu();
-        else closeMenu();
-      });
-      backdrop?.addEventListener("click", (event) => {
-        if (event.target === backdrop) closeMenu();
-      });
-      backdrop?.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
-      document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") closeMenu();
-      });
 
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
