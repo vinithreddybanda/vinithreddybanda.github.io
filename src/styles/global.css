@@ -2229,14 +2229,14 @@ html[data-theme="light"] .sun-icon { display: block !important; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 7px;
-  padding: 6px;
-  border: 1px solid color-mix(in srgb, var(--line) 76%, transparent);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--surface) 68%, transparent);
-  box-shadow: 0 16px 48px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.12);
-  -webkit-backdrop-filter: blur(24px) saturate(165%);
-  backdrop-filter: blur(24px) saturate(165%);
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   transform: translateX(-50%);
   isolation: isolate;
 }
@@ -2250,7 +2250,7 @@ html[data-theme="light"] .sun-icon { display: block !important; }
 }
 .liquid-dock .liquid-dock-tabs [role="radio"][aria-checked="true"] { color: var(--text); }
 .liquid-dock .liquid-dock-tab-highlight {
-  border: 1px solid color-mix(in srgb, var(--text) 8%, transparent);
+  border: 0;
   background: color-mix(in srgb, var(--text) 11%, transparent);
 }
 .liquid-dock-symbol {
