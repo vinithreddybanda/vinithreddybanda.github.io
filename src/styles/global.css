@@ -1,4 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss/utilities";
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 :root {
   color-scheme: dark;
@@ -2218,99 +2220,63 @@ html[data-theme="light"] .sun-icon { display: block !important; }
 }
 
 
-/* Original Liquid Glass lens dock */
+/* Compact Liquid Glass control: Home + Menu centred, Appearance at the end. */
 .liquid-dock {
   position: fixed;
-  z-index: 40;
+  z-index: 50;
   left: 50%;
   bottom: max(18px, env(safe-area-inset-bottom));
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 3px;
-  padding: 7px;
-  transform: translateX(-50%);
-  border: 1px solid color-mix(in srgb, var(--line) 72%, transparent);
+  justify-content: space-between;
+  gap: 7px;
+  padding: 6px;
+  border: 1px solid color-mix(in srgb, var(--line) 76%, transparent);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--surface, #242424) 58%, transparent);
-  box-shadow: 0 16px 48px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.16);
+  background: color-mix(in srgb, var(--surface) 68%, transparent);
+  box-shadow: 0 16px 48px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.12);
   -webkit-backdrop-filter: blur(24px) saturate(165%);
   backdrop-filter: blur(24px) saturate(165%);
+  transform: translateX(-50%);
   isolation: isolate;
 }
-.liquid-dock-tab {
-  position: relative;
-  z-index: 20;
-  display: inline-flex;
-  min-width: 76px;
-  height: 42px;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 0 13px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--muted);
-  font: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: -.01em;
-  white-space: nowrap;
-  text-decoration: none;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition: color .2s ease;
+.liquid-dock-primary { display: flex; align-items: center; gap: 3px; }
+.liquid-dock .liquid-dock-tabs {
+  min-height: 42px; gap: 2px; padding: 3px; border-radius: 999px; background: transparent;
 }
-.liquid-dock-tab[aria-selected="true"] { color: var(--text); }
-.liquid-dock-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.liquid-dock-tab svg {
-  display: block;
-  width: 17px;
-  height: 17px;
-  flex: 0 0 auto;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.liquid-dock .liquid-dock-tabs [role="radio"] {
+  min-height: 38px; padding-inline: 13px; gap: 8px; color: var(--muted);
+  font-family: var(--sans); font-size: 12px; font-weight: 600;
 }
-.liquid-dock-tab .dock-sun { display: none; }
-html[data-theme="light"] .liquid-dock-tab .dock-moon { display: none; }
-html[data-theme="light"] .liquid-dock-tab .dock-sun { display: block; }
-.liquid-dock [data-glass-highlight] { position: absolute; inset: 0; border-radius: inherit; background: rgba(255,255,255,.34); }
-html[data-theme="dark"] .liquid-dock [data-glass-highlight] { background: rgba(255,255,255,.13); }
+.liquid-dock .liquid-dock-tabs [role="radio"][aria-checked="true"] { color: var(--text); }
+.liquid-dock .liquid-dock-tab-highlight {
+  border: 1px solid color-mix(in srgb, var(--text) 8%, transparent);
+  background: color-mix(in srgb, var(--text) 11%, transparent);
+}
+.liquid-dock-symbol {
+  display: block; width: 17px; height: 17px; flex: 0 0 auto; fill: none;
+  stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+}
+.liquid-dock-menu-trigger, .liquid-dock-appearance {
+  width: 40px !important; height: 40px !important; min-width: 40px; padding: 0 !important;
+}
+.liquid-dock-menu-trigger {
+  border-color: transparent !important; background: transparent !important;
+  box-shadow: none !important; color: var(--muted) !important;
+}
+.liquid-dock-menu-trigger:hover { color: var(--text) !important; }
+.liquid-dock-appearance { color: var(--text) !important; }
+.liquid-dock .dock-sun { display: none; }
+html[data-theme="light"] .liquid-dock .dock-moon { display: none; }
+html[data-theme="light"] .liquid-dock .dock-sun { display: block; }
+.liquid-dock-menu { min-width: 188px; }
 @media (max-width: 520px) {
-  .liquid-dock { bottom: max(14px, env(safe-area-inset-bottom)); gap: 1px; padding: 5px; }
-  .liquid-dock-tab { min-width: 66px; height: 40px; gap: 5px; padding: 0 10px; font-size: 11px; }
-  .liquid-dock-tab svg { width: 16px; height: 16px; }
+  .liquid-dock { bottom: max(14px, env(safe-area-inset-bottom)); gap: 4px; padding: 5px; }
+  .liquid-dock .liquid-dock-tabs [role="radio"] { padding-inline: 11px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .liquid-dock-tab { transition: none; }
+  .liquid-dock [role="radio"] { transition: none !important; }
 }
-
-
-/* Appearance changes are rendered by the original Liquid Glass sweep engine. */
-
-/* Keep the static tab fill out of the way as soon as the refractive canvas takes over. */
-.liquid-dock [data-glass-highlight] {
-  transition: opacity 90ms linear;
-}
-.liquid-dock[data-glass-moving] [data-glass-highlight] {
-  opacity: 0;
-}
-.liquid-dock[data-glass-traveling] .liquid-dock-tab {
-  color: var(--muted);
-}
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none !important;
-  }
-}
-
-/* Never expose the flat dock highlight while the full-page theme sweep is in flight. */
 .liquid-dock[data-theme-changing] [data-glass-highlight] {
-  opacity: 0 !important;
-  transition: none !important;
+  opacity: 0 !important; transition: none !important;
 }
