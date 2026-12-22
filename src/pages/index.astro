@@ -198,9 +198,25 @@ const projects = [
       const savedTheme = localStorage.getItem("vinith-theme");
       if (savedTheme === "light" || savedTheme === "dark") applyTheme(savedTheme);
 
-      themeButton?.addEventListener("click", () => {
-        applyTheme(root.dataset.theme === "dark" ? "light" : "dark");
-      });
+      const changeTheme = () => {
+        const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
+        const commit = () => applyTheme(nextTheme);
+        const transitionDocument = document as Document & {
+          startViewTransition?: (callback: () => void) => { ready: Promise<void> };
+        };
+
+        if (!transitionDocument.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          commit();
+          return;
+        }
+
+        const buttonRect = themeButton.getBoundingClientRect();
+        root.style.setProperty("--theme-sweep-x", `${buttonRect.left + buttonRect.width / 2}px`);
+        root.style.setProperty("--theme-sweep-y", `${buttonRect.top + buttonRect.height / 2}px`);
+        const transition = transitionDocument.startViewTransition(commit);
+        transition.ready.catch(() => commit());
+      };
+      themeButton?.addEventListener("click", changeTheme);
 
       const closeMenu = () => {
         backdrop.hidden = true;
