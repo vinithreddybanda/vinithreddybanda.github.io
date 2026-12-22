@@ -30,7 +30,7 @@
 //   data-glass-traveling  — paint the selected label as unselected, so it reads under clear glass
 // Without WebGL2 or with reduced motion the highlight simply jumps. COPY VERBATIM. MIT.
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 
 import { drawAround } from './dom-snapshot'
 import { GlassStyles } from './glass-layer'
@@ -645,7 +645,9 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
     }
   }, [disabled, orientation])
 
-  useEffect(() => {
+  // Measure and start the lens before the browser paints the newly selected tab.
+  // This prevents a one-frame flat white highlight flashing between positions.
+  useLayoutEffect(() => {
     syncRef.current?.(true)
   }, [value])
 
