@@ -2290,19 +2290,7 @@ html[data-theme="dark"] .liquid-dock [data-glass-highlight] { background: rgba(2
 }
 
 
-/* Full-viewport appearance sweep, expanding from the dock's Appearance control. */
-@supports (view-transition-name: root) {
-  ::view-transition-old(root) {
-    animation: none;
-  }
-  ::view-transition-new(root) {
-    animation: theme-sweep-reveal 760ms cubic-bezier(.2,.72,.18,1) both;
-  }
-}
-@keyframes theme-sweep-reveal {
-  from { clip-path: circle(0 at var(--theme-sweep-x, 50%) var(--theme-sweep-y, 50%)); }
-  to { clip-path: circle(160vmax at var(--theme-sweep-x, 50%) var(--theme-sweep-y, 50%)); }
-}
+/* Appearance changes are rendered by the original Liquid Glass sweep engine. */
 
 /* Keep the static tab fill out of the way as soon as the refractive canvas takes over. */
 .liquid-dock [data-glass-highlight] {
