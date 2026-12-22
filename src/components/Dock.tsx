@@ -70,7 +70,6 @@ export default function Dock() {
         type="button"
         role="tab"
         aria-selected={value === "menu"}
-        aria-expanded="false"
         onClick={() => setValue("menu")}
         aria-label="Open navigation"
       >
