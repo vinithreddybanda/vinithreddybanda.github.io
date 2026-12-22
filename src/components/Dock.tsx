@@ -18,42 +18,28 @@ function ThemeMark() {
 const goTo = (selector: string) => document.querySelector(selector)?.scrollIntoView({ behavior: "smooth", block: "start" });
 
 export default function Dock() {
-  const [value, setValue] = useState<"home" | "menu">("home");
+  const [value, setValue] = useState<"home">("home");
   return <nav className="liquid-dock" aria-label="Quick controls">
     <div className="liquid-dock-primary">
-      <GlassMenu
-        open={value === "menu"}
-        onOpenChange={(open) => setValue(open ? "menu" : "home")}
-      >
-        <GlassTabs
-          aria-label="Page navigation"
-          value={value}
-          onValueChange={(next) => {
-            setValue(next);
-            if (next === "home") goTo("#top");
-          }}
-          options={[
-            { value: "home", label: "Home", icon: <HomeMark /> },
-            {
-              value: "menu",
-              label: "Menu",
-              icon: <MenuMark />,
-              "aria-label": "Open menu",
-              render: (item) => <GlassMenuTrigger asChild aria-label="Open menu">{item}</GlassMenuTrigger>,
-            },
-          ]}
-          size="lg"
-          className="liquid-dock-tabs"
-          highlightClassName="liquid-dock-tab-highlight"
-        />
+      <GlassTabs
+        aria-label="Page"
+        value={value}
+        onValueChange={(next) => { setValue(next); goTo("#top"); }}
+        options={[{ value: "home", label: "Home", icon: <HomeMark /> }]}
+        size="lg"
+        className="liquid-dock-tabs"
+        highlightClassName="liquid-dock-tab-highlight"
+      />
+      <GlassMenu>
+        <GlassMenuTrigger aria-label="Open menu" className="liquid-dock-menu-trigger w-10 px-0"><MenuMark /></GlassMenuTrigger>
         <GlassMenuContent align="center" side="top" sideOffset={12} className="liquid-dock-menu">
-          <GlassMenuItem onSelect={() => { setValue("home"); goTo("#top"); }}>Home</GlassMenuItem>
-          <GlassMenuItem onSelect={() => { setValue("home"); goTo("#projects"); }}>Projects</GlassMenuItem>
-          <GlassMenuItem onSelect={() => { setValue("home"); goTo("#experience"); }}>Experience</GlassMenuItem>
-          <GlassMenuItem onSelect={() => { setValue("home"); goTo("#education"); }}>Education</GlassMenuItem>
-          <GlassMenuItem onSelect={() => { setValue("home"); goTo("#listening"); }}>Listening</GlassMenuItem>
+          <GlassMenuItem onSelect={() => goTo("#top")}>Home</GlassMenuItem>
+          <GlassMenuItem onSelect={() => goTo("#projects")}>Projects</GlassMenuItem>
+          <GlassMenuItem onSelect={() => goTo("#experience")}>Experience</GlassMenuItem>
+          <GlassMenuItem onSelect={() => goTo("#education")}>Education</GlassMenuItem>
+          <GlassMenuItem onSelect={() => goTo("#listening")}>Listening</GlassMenuItem>
           <GlassMenuSeparator />
-          <GlassMenuItem onSelect={() => { setValue("home"); goTo("#contact"); }}>Contact</GlassMenuItem>
+          <GlassMenuItem onSelect={() => goTo("#contact")}>Contact</GlassMenuItem>
         </GlassMenuContent>
       </GlassMenu>
     </div>
