@@ -1,17 +1,13 @@
 # Vinith Reddy Banda — Portfolio
 
-React, TypeScript and Vite portfolio. The floating section dock uses the original Liquid Glass WebGL2 lens implementation.
+A framework-free static portfolio built with plain HTML, CSS and browser-native JavaScript.
 
-## Local development
-```sh
-npm install
-npm run dev
-```
+## Local preview
 
-## Production
-```sh
-npm run build
-npm run preview
-```
+Open `index.html` directly, or serve the repository root with any static HTTP server.
 
-GitHub Actions builds `dist/` and deploys it to GitHub Pages. Liquid Glass source attribution and license are preserved in THIRD_PARTY_NOTICES.md and LICENSE.liquid-glass.
+No Node.js, npm, bundler, compiler, package manager or runtime dependency is required.
+
+## Deployment
+
+GitHub Actions copies the static HTML, CSS, JavaScript and public assets into `_site/` and deploys that directory to GitHub Pages.
