@@ -74,14 +74,22 @@ async function loadContributions() {
     const days = Array.isArray(data.contributions) ? data.contributions : [];
     const total = days.reduce(function (sum, day) { return sum + Number(day.count || 0); }, 0);
     contributionSummary.textContent = total.toLocaleString() + " GitHub contributions in the last year.";
-    const activeDays = days.filter(function (day) { return day.count > 0; }).slice(-20).reverse();
     contributionList.replaceChildren();
-    activeDays.forEach(function (day) {
+    const firstDay = days.length ? new Date(days[0].date + "T00:00:00").getDay() : 0;
+    for (let i = 0; i < firstDay; i += 1) {
+      const spacer = document.createElement("li");
+      spacer.setAttribute("aria-hidden", "true");
+      contributionList.append(spacer);
+    }
+    days.forEach(function (day) {
       const item = document.createElement("li");
-      item.textContent = day.date + ": " + day.count + (day.count === 1 ? " contribution" : " contributions");
+      const level = Number.isInteger(day.level) ? day.level : day.count === 0 ? 0 : day.count < 3 ? 1 : day.count < 6 ? 2 : day.count < 10 ? 3 : 4;
+      item.dataset.level = String(Math.max(0, Math.min(4, level)));
+      item.title = day.date + ": " + day.count + (day.count === 1 ? " contribution" : " contributions");
+      item.setAttribute("aria-label", item.title);
       contributionList.append(item);
     });
-    if (!activeDays.length) contributionSummary.textContent += " No active days were returned.";
+    if (!days.length) contributionSummary.textContent += " No contribution days were returned.";
   } catch (error) {
     contributionSummary.textContent = "GitHub contribution activity is currently unavailable.";
   }
