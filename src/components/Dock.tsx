@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { GlassTabs } from "./liquid-glass/glass-tabs";
 
 const sections = [
   { label: "Activity", href: "#activity" },
@@ -25,7 +24,6 @@ function ThemeIcon({ light }: { light: boolean }) {
 }
 
 export default function Dock() {
-  const [view, setView] = useState<"home" | "menu">("home");
   const [menuOpen, setMenuOpen] = useState(false);
   const [light, setLight] = useState(false);
 
@@ -36,6 +34,15 @@ export default function Dock() {
     document.documentElement.dataset.theme = isLight ? "light" : "dark";
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [menuOpen]);
+
   const toggleTheme = () => {
     const next = !light;
     setLight(next);
@@ -43,38 +50,27 @@ export default function Dock() {
     localStorage.setItem("theme", next ? "light" : "dark");
   };
 
-  const changeView = (next: "home" | "menu") => {
-    setView(next);
-    if (next === "home") {
-      setMenuOpen(false);
-      window.location.hash = "top";
-    } else {
-      setMenuOpen((open) => !open);
-    }
-  };
-
   return (
     <>
       {menuOpen && (
-        <div className="site-dock-menu" role="dialog" aria-label="Page sections">
-          {sections.map((section) => (
-            <a key={section.href} href={section.href} onClick={() => { setMenuOpen(false); setView("home"); }}>
-              {section.label}<span aria-hidden="true">↗</span>
-            </a>
-          ))}
-        </div>
+        <>
+          <button className="site-dock-dismiss" type="button" aria-label="Close menu" onClick={() => setMenuOpen(false)} />
+          <nav className="site-dock-menu" aria-label="Page sections">
+            {sections.map((section) => (
+              <a key={section.href} href={section.href} onClick={() => setMenuOpen(false)}>
+                {section.label}<span aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </nav>
+        </>
       )}
       <nav className="site-dock" aria-label="Page controls">
-        <GlassTabs
-          aria-label="Navigation"
-          size="md"
-          value={view}
-          onValueChange={changeView}
-          options={[
-            { value: "home", label: "Home", icon: <HomeIcon /> },
-            { value: "menu", label: "Menu", icon: <MenuIcon /> },
-          ]}
-        />
+        <a className="site-dock-action" href="#top" onClick={() => setMenuOpen(false)}>
+          <HomeIcon /><span>Home</span>
+        </a>
+        <button className="site-dock-action" type="button" aria-expanded={menuOpen} aria-controls="site-dock-menu" onClick={() => setMenuOpen((open) => !open)}>
+          <MenuIcon /><span>Menu</span>
+        </button>
         <span className="site-dock-divider" aria-hidden="true" />
         <button className="site-dock-theme" type="button" onClick={toggleTheme} aria-label={light ? "Switch to dark theme" : "Switch to light theme"} title={light ? "Dark appearance" : "Light appearance"}>
           <ThemeIcon light={light} />
