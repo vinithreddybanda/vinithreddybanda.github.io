@@ -1,7 +1,17 @@
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { GlassTabs } from "./liquid-glass/glass-tabs";
 
-const goTo = (selector: string) => document.querySelector(selector)?.scrollIntoView({ behavior: "smooth", block: "start" });
+const NARROW = "(max-width: 359px)";
+const watchNarrow = (change: () => void) => {
+  const query = window.matchMedia(NARROW);
+  query.addEventListener("change", change);
+  return () => query.removeEventListener("change", change);
+};
+const getNarrow = () => window.matchMedia(NARROW).matches;
+const getServerNarrow = () => false;
+
+const goTo = (selector: string) =>
+  document.querySelector(selector)?.scrollIntoView({ behavior: "smooth", block: "start" });
 
 function ThemeMark() {
   return <>
@@ -11,18 +21,23 @@ function ThemeMark() {
 }
 
 export default function Dock() {
-  const [value, setValue] = useState<"home" | "projects">("home");
+  const [value, setValue] = useState<"home" | "projects" | "experience" | "education">("home");
+  const narrow = useSyncExternalStore(watchNarrow, getNarrow, getServerNarrow);
+
   return <nav className="liquid-dock" aria-label="Page navigation">
     <GlassTabs
-      aria-label="Page"
+      aria-label="Page sections"
+      size={narrow ? "sm" : "lg"}
       value={value}
       onValueChange={(next) => {
         setValue(next);
-        goTo(next === "home" ? "#top" : "#projects");
+        goTo(next === "home" ? "#top" : `#${next}`);
       }}
       options={[
         { value: "home", label: "Home" },
         { value: "projects", label: "Projects" },
+        { value: "experience", label: "Experience" },
+        { value: "education", label: "Education" },
       ]}
       className="liquid-dock-tabs"
       highlightClassName="liquid-dock-tab-highlight"
