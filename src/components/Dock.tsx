@@ -52,7 +52,7 @@ export default function Dock() {
   return (
     <nav className="site-dock" aria-label="Page controls">
       <GlassMenu>
-        <GlassButtonGroup aria-label="Primary navigation" size="md">
+        <GlassButtonGroup aria-label="Page controls" size="md">
           <GlassButtonGroupItem asChild>
             <a href="#top" aria-label="Home">
               <HomeIcon />
@@ -65,6 +65,12 @@ export default function Dock() {
               <span>Menu</span>
             </GlassButtonGroupItem>
           </GlassMenuTrigger>
+          <GlassButtonGroupItem
+            aria-label={light ? "Switch to dark appearance" : "Switch to light appearance"}
+            onClick={toggleTheme}
+          >
+            <ThemeIcon light={light} />
+          </GlassButtonGroupItem>
         </GlassButtonGroup>
         <GlassMenuContent side="top" align="end">
           {sections.map((section) => (
@@ -77,15 +83,6 @@ export default function Dock() {
           ))}
         </GlassMenuContent>
       </GlassMenu>
-
-      <GlassButtonGroup aria-label="Appearance" size="md">
-        <GlassButtonGroupItem
-          aria-label={light ? "Switch to dark appearance" : "Switch to light appearance"}
-          onClick={toggleTheme}
-        >
-          <ThemeIcon light={light} />
-        </GlassButtonGroupItem>
-      </GlassButtonGroup>
     </nav>
   );
 }
