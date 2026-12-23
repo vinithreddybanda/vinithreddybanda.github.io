@@ -1,4 +1,15 @@
 import { useEffect, useState } from "react";
+import {
+  GlassButtonGroup,
+  GlassButtonGroupItem,
+} from "./liquid-glass";
+
+import {
+  GlassMenu,
+  GlassMenuContent,
+  GlassMenuItem,
+  GlassMenuTrigger,
+} from "./liquid-glass/glass-menu";
 
 const sections = [
   { label: "Activity", href: "#activity" },
@@ -24,24 +35,13 @@ function ThemeIcon({ light }: { light: boolean }) {
 }
 
 export default function Dock() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [light, setLight] = useState(false);
 
   useEffect(() => {
-    const saved = localStorage.getItem("theme");
-    const isLight = saved === "light";
+    const isLight = localStorage.getItem("theme") === "light";
     setLight(isLight);
     document.documentElement.dataset.theme = isLight ? "light" : "dark";
   }, []);
-
-  useEffect(() => {
-    if (!menuOpen) return;
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpen(false);
-    };
-    window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
-  }, [menuOpen]);
 
   const toggleTheme = () => {
     const next = !light;
@@ -51,31 +51,42 @@ export default function Dock() {
   };
 
   return (
-    <>
-      {menuOpen && (
-        <>
-          <button className="site-dock-dismiss" type="button" aria-label="Close menu" onClick={() => setMenuOpen(false)} />
-          <nav id="site-dock-menu" className="site-dock-menu" aria-label="Page sections">
-            {sections.map((section) => (
-              <a key={section.href} href={section.href} onClick={() => setMenuOpen(false)}>
-                {section.label}<span aria-hidden="true">↗</span>
-              </a>
-            ))}
-          </nav>
-        </>
-      )}
-      <nav className="site-dock" aria-label="Page controls">
-        <a className="site-dock-action" href="#top" onClick={() => setMenuOpen(false)}>
-          <HomeIcon /><span>Home</span>
-        </a>
-        <button className="site-dock-action" type="button" aria-expanded={menuOpen} aria-controls="site-dock-menu" onClick={() => setMenuOpen((open) => !open)}>
-          <MenuIcon /><span>Menu</span>
-        </button>
-        <span className="site-dock-divider" aria-hidden="true" />
-        <button className="site-dock-theme" type="button" onClick={toggleTheme} aria-label={light ? "Switch to dark theme" : "Switch to light theme"} title={light ? "Dark appearance" : "Light appearance"}>
+    <nav className="site-dock" aria-label="Page controls">
+      <GlassMenu>
+        <GlassButtonGroup aria-label="Primary navigation" size="md" material="clear">
+          <GlassButtonGroupItem asChild>
+            <a href="#top" aria-label="Home">
+              <HomeIcon />
+              <span>Home</span>
+            </a>
+          </GlassButtonGroupItem>
+          <GlassMenuTrigger asChild>
+            <GlassButtonGroupItem aria-label="Menu">
+              <MenuIcon />
+              <span>Menu</span>
+            </GlassButtonGroupItem>
+          </GlassMenuTrigger>
+        </GlassButtonGroup>
+        <GlassMenuContent side="top" align="end" sideOffset={10}>
+          {sections.map((section) => (
+            <GlassMenuItem
+              key={section.href}
+              onSelect={() => { window.location.hash = section.href; }}
+            >
+              {section.label}
+            </GlassMenuItem>
+          ))}
+        </GlassMenuContent>
+      </GlassMenu>
+
+      <GlassButtonGroup aria-label="Appearance" size="md" material="clear">
+        <GlassButtonGroupItem
+          aria-label={light ? "Switch to dark appearance" : "Switch to light appearance"}
+          onClick={toggleTheme}
+        >
           <ThemeIcon light={light} />
-        </button>
-      </nav>
-    </>
+        </GlassButtonGroupItem>
+      </GlassButtonGroup>
+    </nav>
   );
 }
