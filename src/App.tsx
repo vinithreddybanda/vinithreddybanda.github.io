@@ -1,12 +1,12 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { GlassLens } from './components/liquid-glass/glass-lens'
 type Section = 'top'|'projects'|'experience'|'activity'|'contact'
-const items:{id:Section;label:string;icon:ReactNode}[]=[
-{id:'top',label:'Home',icon:<><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6"/></>},
-{id:'projects',label:'Projects',icon:<><rect x="3.5" y="3.5" width="7" height="7" rx="1.7"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.7"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.7"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.7"/></>},
-{id:'experience',label:'Work',icon:<><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></>},
-{id:'activity',label:'Activity',icon:<path d="M3 12h4l3-8 4 16 3-8h4"/>},
-{id:'contact',label:'Contact',icon:<><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></>}
+const items:{id:Section;label:string}[]=[
+{id:'top',label:'Home'},
+{id:'projects',label:'Projects'},
+{id:'experience',label:'Work'},
+{id:'activity',label:'Activity'},
+{id:'contact',label:'Contact'}
 ]
 function App(){
  const [active,setActive]=useState<Section>('top'),[dark,setDark]=useState(false)
@@ -31,7 +31,7 @@ function App(){
  <section id="listening" className="content-section"><div className="section-kicker">06 / LISTENING</div><div className="section-body"><h2>What I’ve been playing lately</h2><p>It is often random; it just depends.</p><p id="listening-status" className="muted" aria-live="polite">Loading listening status…</p><ol id="listening-history" className="activity-list"/><dialog id="track-dialog" className="track-dialog"><form method="dialog"><button className="dialog-close" type="submit">Close</button></form><h3 id="dialog-track-title"/><p id="dialog-track-artist"/><p id="dialog-track-album"/><p><a id="dialog-track-link" href="#" target="_blank" rel="noreferrer" hidden>Open track</a></p></dialog></div></section>
  <footer id="contact" className="contact-section"><div className="section-kicker">07 / CONTACT</div><div className="section-body"><h2>Have something in mind?</h2><p>Open to meaningful collaborations and interesting problems.</p><div className="hero-links"><a href="mailto:vinithreddybanda@gmail.com">Email ↗</a><a href="https://github.com/vinithreddybanda">GitHub ↗</a><a href="https://www.linkedin.com/in/vinithreddybanda/">LinkedIn ↗</a></div><p className="copyright">© <span id="current-year">{new Date().getFullYear()}</span> Vinith Reddy Banda</p></div></footer>
  </main>
- <nav className="floating-dock" aria-label="Section navigation"><div className="dock-track" data-glass-host="" role="tablist" aria-label="Portfolio sections"><GlassLens value={active}/>{items.map(item=><a key={item.id} href={'#'+item.id} role="tab" aria-selected={active===item.id} aria-label={item.label} className={active===item.id?'dock-item is-active':'dock-item'} onClick={e=>{e.preventDefault();go(item.id)}}>{active===item.id&&<span aria-hidden="true" data-glass-highlight="" className="dock-highlight"/>}<span className="dock-icon"><svg viewBox="0 0 24 24" aria-hidden="true">{item.icon}</svg></span><span className="dock-label">{item.label}</span></a>)}</div></nav>
+ <nav className="floating-dock" aria-label="Section navigation"><div className="dock-track" data-glass-host="" role="tablist" aria-label="Portfolio sections"><GlassLens value={active}/>{items.map(item=><a key={item.id} href={'#'+item.id} role="tab" aria-selected={active===item.id} aria-label={item.label} className={active===item.id?'dock-item is-active':'dock-item'} onClick={e=>{e.preventDefault();go(item.id)}}>{active===item.id&&<span aria-hidden="true" data-glass-highlight="" className="dock-highlight"/>}<span className="dock-label">{item.label}</span></a>)}</div></nav>
  </>
 }
 export default App
