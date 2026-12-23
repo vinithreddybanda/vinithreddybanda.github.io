@@ -1,5 +1,4 @@
 const contributionSummary = document.getElementById("contribution-summary");
-const contributionList = document.getElementById("contribution-list");
 const listeningStatus = document.getElementById("listening-status");
 const listeningHistory = document.getElementById("listening-history");
 const trackDialog = document.getElementById("track-dialog");
@@ -9,17 +8,43 @@ const recentTracks = [];
 
 document.getElementById("current-year").textContent = String(new Date().getFullYear());
 
+function trackTitle(track) {
+  return track.title || track.name || "Unknown track";
+}
+
+function trackArtist(track) {
+  if (track.artist) return track.artist;
+  if (Array.isArray(track.artists)) return track.artists.map(function (artist) { return typeof artist === "string" ? artist : artist.name; }).filter(Boolean).join(", ");
+  return "Unknown artist";
+}
+
+function trackAlbum(track) {
+  return typeof track.album === "string" ? track.album : track.album && track.album.name || "";
+}
+
+function trackArtwork(track) {
+  const albumImages = track.album && Array.isArray(track.album.images) ? track.album.images : [];
+  const images = Array.isArray(track.images) ? track.images : [];
+  return track.image || track.artwork || track.albumArt || track.album_art || track.cover || track.thumbnail ||
+    (albumImages[0] && albumImages[0].url) || (images[0] && images[0].url) || "";
+}
+
+function trackUrl(track) {
+  return track.url || track.external_urls && track.external_urls.spotify || "";
+}
+
 function trackKey(track) {
-  return track.id || track.title + "::" + track.artist;
+  return track.id || trackTitle(track) + "::" + trackArtist(track);
 }
 
 function showTrack(track) {
-  document.getElementById("dialog-track-title").textContent = track.title || "Unknown track";
-  document.getElementById("dialog-track-artist").textContent = track.artist || "";
-  document.getElementById("dialog-track-album").textContent = track.album || "";
+  document.getElementById("dialog-track-title").textContent = trackTitle(track);
+  document.getElementById("dialog-track-artist").textContent = trackArtist(track);
+  document.getElementById("dialog-track-album").textContent = trackAlbum(track);
   const link = document.getElementById("dialog-track-link");
-  if (track.url) {
-    link.href = track.url;
+  const url = trackUrl(track);
+  if (url) {
+    link.href = url;
     link.hidden = false;
   } else {
     link.hidden = true;
@@ -38,7 +63,7 @@ function renderTrackHistory() {
     button.className = "track-open";
     const artwork = document.createElement("span");
     artwork.className = "track-artwork";
-    const imageUrl = track.image || track.artwork || track.albumArt || track.album_art || track.cover || track.thumbnail;
+    const imageUrl = trackArtwork(track);
     if (imageUrl) {
       const image = document.createElement("img");
       image.src = imageUrl;
@@ -60,10 +85,10 @@ function renderTrackHistory() {
     details.className = "track-details";
     const title = document.createElement("span");
     title.className = "track-title";
-    title.textContent = track.title || "Unknown track";
+    title.textContent = trackTitle(track);
     const subtitle = document.createElement("span");
     subtitle.className = "track-subtitle";
-    subtitle.textContent = [track.artist || "Unknown artist", track.album].filter(Boolean).join(" · ");
+    subtitle.textContent = [trackArtist(track), trackAlbum(track)].filter(Boolean).join(" · ");
     const indexLabel = document.createElement("span");
     indexLabel.className = "track-index";
     indexLabel.textContent = index === 0 ? "NOW / LAST" : String(index + 1).padStart(2, "0");
@@ -88,9 +113,9 @@ async function refreshListeningStatus() {
       recentTracks.length = Math.min(recentTracks.length, 4);
     }
     if (data.isPlaying && data.track) {
-      listeningStatus.textContent = "Now playing: " + data.track.title + " — " + data.track.artist;
+      listeningStatus.textContent = "Now playing";
     } else if (data.track) {
-      listeningStatus.textContent = "Last played: " + data.track.title + " — " + data.track.artist;
+      listeningStatus.textContent = "Last played";
     } else {
       listeningStatus.textContent = "Nothing playing right now.";
     }
