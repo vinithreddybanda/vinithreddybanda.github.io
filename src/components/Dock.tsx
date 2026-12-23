@@ -55,7 +55,7 @@ export default function Dock() {
       {menuOpen && (
         <>
           <button className="site-dock-dismiss" type="button" aria-label="Close menu" onClick={() => setMenuOpen(false)} />
-          <nav className="site-dock-menu" aria-label="Page sections">
+          <nav id="site-dock-menu" className="site-dock-menu" aria-label="Page sections">
             {sections.map((section) => (
               <a key={section.href} href={section.href} onClick={() => setMenuOpen(false)}>
                 {section.label}<span aria-hidden="true">↗</span>
