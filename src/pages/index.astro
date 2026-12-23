@@ -1,5 +1,6 @@
 ---
 import NowPlaying from "../components/NowPlaying";
+import Dock from "../components/Dock";
 import CommitCanvas from "../components/CommitCanvas";
 import "../styles/global.css";
 
@@ -162,6 +163,7 @@ const projects = [
       </footer>
     </main>
 
+    <Dock client:load />
     <script>
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
