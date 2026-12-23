@@ -101,64 +101,98 @@ async function refreshListeningStatus() {
 }
 
 async function loadContributions() {
+  const calendarRoot = document.getElementById("contribution-years");
   try {
     const response = await fetch(contributionsUrl, { cache: "force-cache" });
     if (!response.ok) throw new Error("Contribution data unavailable");
     const data = await response.json();
     const days = Array.isArray(data.contributions) ? data.contributions : [];
     const totals = data.total || {};
+    const years = [...new Set(days.map(function (day) { return day.date.slice(0, 4); }))].sort().reverse();
     const total = Object.values(totals).reduce(function (sum, value) { return sum + Number(value || 0); }, 0);
-    contributionSummary.textContent = total.toLocaleString() + " contributions across " + Object.keys(totals).length + " years.";
-    contributionList.replaceChildren();
-    const months = document.getElementById("contribution-months");
-    const yearLegend = document.getElementById("contribution-years");
-    months.replaceChildren();
-    yearLegend.replaceChildren();
-
+    contributionSummary.textContent = total.toLocaleString() + " contributions across " + years.length + " years.";
+    calendarRoot.replaceChildren();
     if (!days.length) throw new Error("No contribution days returned");
-    const firstDate = new Date(days[0].date + "T00:00:00");
-    const offset = (firstDate.getDay() + 6) % 7;
-    const weekCount = Math.ceil((offset + days.length) / 7);
-    contributionList.style.setProperty("--week-count", String(weekCount));
 
-    const monthPositions = new Map();
-    const yearTotals = new Map();
-    days.forEach(function (day, index) {
-      const date = new Date(day.date + "T00:00:00");
-      const week = Math.floor((offset + index) / 7) + 1;
-      const monthKey = date.getFullYear() + "-" + date.getMonth();
-      if (date.getDate() === 1 || index === 0) {
-        if (!monthPositions.has(monthKey)) monthPositions.set(monthKey, { label: date.toLocaleDateString("en", { month: "short" }), week: week });
+    const byYear = new Map();
+    days.forEach(function (day) {
+      const year = day.date.slice(0, 4);
+      if (!byYear.has(year)) byYear.set(year, []);
+      byYear.get(year).push(day);
+    });
+
+    years.forEach(function (year) {
+      const yearDays = byYear.get(year) || [];
+      if (!yearDays.length) return;
+      const section = document.createElement("section");
+      section.className = "contribution-year-block";
+      const heading = document.createElement("div");
+      heading.className = "contribution-year-heading";
+      const yearName = document.createElement("h3");
+      yearName.textContent = year;
+      const yearCount = Number(totals[year] ?? yearDays.reduce(function (sum, day) { return sum + Number(day.count || 0); }, 0));
+      const yearTotal = document.createElement("span");
+      yearTotal.textContent = yearCount.toLocaleString() + (yearCount === 1 ? " contribution" : " contributions");
+      heading.append(yearName, yearTotal);
+
+      const calendar = document.createElement("div");
+      calendar.className = "contribution-year-calendar";
+      const weekdayLabels = document.createElement("div");
+      weekdayLabels.className = "contribution-weekday-labels";
+      ["Mon", "", "Wed", "", "Fri", "", ""].forEach(function (day) {
+        const label = document.createElement("span");
+        label.textContent = day;
+        weekdayLabels.append(label);
+      });
+      const scroll = document.createElement("div");
+      scroll.className = "contribution-scroll";
+      const gridWrap = document.createElement("div");
+      gridWrap.className = "contribution-grid-wrap";
+      const monthLabels = document.createElement("div");
+      monthLabels.className = "contribution-months";
+      const grid = document.createElement("ol");
+      grid.className = "contributions-grid";
+      grid.setAttribute("aria-label", year + " GitHub contributions by day");
+
+      const start = new Date(Date.UTC(Number(year), 0, 1));
+      const end = new Date(Date.UTC(Number(year), 11, 31));
+      const startOffset = (start.getUTCDay() + 6) % 7;
+      const dayCount = Math.round((end - start) / 86400000) + 1;
+      const weekCount = Math.ceil((startOffset + dayCount) / 7);
+      grid.style.setProperty("--week-count", String(weekCount));
+      monthLabels.style.setProperty("--week-count", String(weekCount));
+      const dayMap = new Map(yearDays.map(function (day) { return [day.date, day]; }));
+
+      for (let dayIndex = 0; dayIndex < dayCount; dayIndex += 1) {
+        const date = new Date(start.getTime() + dayIndex * 86400000);
+        const dateString = date.toISOString().slice(0, 10);
+        const column = Math.floor((startOffset + dayIndex) / 7) + 1;
+        const row = ((startOffset + dayIndex) % 7) + 1;
+        const record = dayMap.get(dateString) || { count: 0, level: 0 };
+        const cell = document.createElement("li");
+        cell.dataset.level = String(Math.max(0, Math.min(4, Number(record.level) || 0)));
+        cell.style.gridColumn = String(column);
+        cell.style.gridRow = String(row);
+        cell.title = dateString + ": " + Number(record.count || 0) + (Number(record.count || 0) === 1 ? " contribution" : " contributions");
+        cell.setAttribute("aria-label", cell.title);
+        grid.append(cell);
       }
-      const year = String(date.getFullYear());
-      yearTotals.set(year, (yearTotals.get(year) || 0) + Number(day.count || 0));
-      const item = document.createElement("li");
-      const level = Number.isInteger(day.level) ? day.level : day.count === 0 ? 0 : day.count < 3 ? 1 : day.count < 6 ? 2 : day.count < 10 ? 3 : 4;
-      item.dataset.level = String(Math.max(0, Math.min(4, level)));
-      item.style.gridColumn = String(week);
-      item.style.gridRow = String(((offset + index) % 7) + 1);
-      item.title = day.date + ": " + day.count + (day.count === 1 ? " contribution" : " contributions");
-      item.setAttribute("aria-label", item.title);
-      contributionList.append(item);
-    });
 
-    monthPositions.forEach(function (month) {
-      const label = document.createElement("span");
-      label.textContent = month.label;
-      label.style.gridColumn = String(month.week);
-      months.append(label);
+      for (let month = 0; month < 12; month += 1) {
+        const date = new Date(Date.UTC(Number(year), month, 1));
+        const dayIndex = Math.round((date - start) / 86400000);
+        const week = Math.floor((startOffset + dayIndex) / 7) + 1;
+        const label = document.createElement("span");
+        label.textContent = date.toLocaleDateString("en", { month: "short", timeZone: "UTC" });
+        label.style.gridColumn = String(week);
+        monthLabels.append(label);
+      }
+      gridWrap.append(monthLabels, grid);
+      scroll.append(gridWrap);
+      calendar.append(weekdayLabels, scroll);
+      section.append(heading, calendar);
+      calendarRoot.append(section);
     });
-    yearTotals.forEach(function (count, year) {
-      const label = document.createElement("span");
-      label.className = "contribution-year";
-      const name = document.createElement("strong");
-      name.textContent = year;
-      const value = document.createElement("span");
-      value.textContent = count.toLocaleString();
-      label.append(name, value);
-      yearLegend.append(label);
-    });
-    if (months.lastElementChild) months.lastElementChild.style.gridColumnEnd = "span 2";
   } catch (error) {
     contributionSummary.textContent = "GitHub contribution activity is currently unavailable.";
   }
