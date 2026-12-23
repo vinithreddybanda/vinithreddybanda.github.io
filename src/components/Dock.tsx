@@ -3,7 +3,6 @@ import {
   GlassButtonGroup,
   GlassButtonGroupItem,
 } from "./liquid-glass";
-
 import {
   GlassMenu,
   GlassMenuContent,
@@ -53,7 +52,7 @@ export default function Dock() {
   return (
     <nav className="site-dock" aria-label="Page controls">
       <GlassMenu>
-        <GlassButtonGroup aria-label="Primary navigation" size="md" material="clear">
+        <GlassButtonGroup aria-label="Primary navigation" size="md">
           <GlassButtonGroupItem asChild>
             <a href="#top" aria-label="Home">
               <HomeIcon />
@@ -67,7 +66,7 @@ export default function Dock() {
             </GlassButtonGroupItem>
           </GlassMenuTrigger>
         </GlassButtonGroup>
-        <GlassMenuContent side="top" align="end" sideOffset={10}>
+        <GlassMenuContent side="top" align="end">
           {sections.map((section) => (
             <GlassMenuItem
               key={section.href}
@@ -79,7 +78,7 @@ export default function Dock() {
         </GlassMenuContent>
       </GlassMenu>
 
-      <GlassButtonGroup aria-label="Appearance" size="md" material="clear">
+      <GlassButtonGroup aria-label="Appearance" size="md">
         <GlassButtonGroupItem
           aria-label={light ? "Switch to dark appearance" : "Switch to light appearance"}
           onClick={toggleTheme}
