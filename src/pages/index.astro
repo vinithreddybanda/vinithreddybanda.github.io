@@ -1,6 +1,5 @@
 ---
 import NowPlaying from "../components/NowPlaying";
-import Dock from "../components/Dock";
 import CommitCanvas from "../components/CommitCanvas";
 import "../styles/global.css";
 
@@ -163,90 +162,7 @@ const projects = [
       </footer>
     </main>
 
-    <Dock client:load />
-
     <script>
-      const root = document.documentElement;
-      const themeButton = document.getElementById("theme-toggle")!;
-      const metaTheme = document.querySelector('meta[name="theme-color"]');
-
-      let themeChanging = false;
-      const applyTheme = (theme: "light" | "dark") => {
-        root.dataset.theme = theme;
-        root.style.colorScheme = theme;
-        metaTheme?.setAttribute("content", theme === "dark" ? "#111111" : "#f6f6f6");
-        try {
-          localStorage.setItem("vinith-theme", theme);
-        } catch {}
-      };
-
-      const savedTheme = localStorage.getItem("vinith-theme");
-      if (savedTheme === "light" || savedTheme === "dark") applyTheme(savedTheme);
-
-      // Load the deployed Liquid Glass sweep before the first interaction.
-      const sweepModule = import("../components/liquid-glass/glass-sweep");
-
-      const finishThemeTransitions = () => {
-        const finish = () => {
-          for (const animation of document.getAnimations()) {
-            if (animation instanceof CSSTransition) {
-              try { animation.finish(); } catch {}
-            }
-          }
-        };
-        const observer = new ResizeObserver(() => {
-          observer.disconnect();
-          finish();
-        });
-        observer.observe(root);
-      };
-
-      const dock = document.querySelector<HTMLElement>(".liquid-dock");
-      const clearThemeChanging = () => {
-        delete dock?.dataset.themeChanging;
-      };
-
-      const changeTheme = async () => {
-        if (themeChanging) return;
-        themeChanging = true;
-        dock?.setAttribute("data-theme-changing", "");
-        const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
-        const commit = () => {
-          applyTheme(nextTheme);
-          finishThemeTransitions();
-        };
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          commit();
-          clearThemeChanging();
-          themeChanging = false;
-          return;
-        }
-        try {
-          const { sweepFrom, sweepPage } = await sweepModule;
-          const { at, keep, above } = sweepFrom(themeButton, "center");
-          const played = sweepPage({
-            at,
-            keep,
-            above,
-            from: "center",
-            work: Promise.resolve(),
-            change: commit,
-          });
-          if (!played) {
-            commit();
-            clearThemeChanging();
-            themeChanging = false;
-          } else {
-            window.setTimeout(() => { clearThemeChanging(); themeChanging = false; }, 3900);
-          }
-        } catch {
-          commit();
-          clearThemeChanging();
-          themeChanging = false;
-        }
-      };
-      themeButton?.addEventListener("click", changeTheme);
-
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
