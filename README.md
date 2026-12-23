@@ -1,18 +1,17 @@
-# Vinith Reddy Banda
+# Vinith Reddy Banda — Portfolio
 
-Personal portfolio built with semantic HTML and native JavaScript. It has no frontend framework, package manager, CSS framework, stylesheet, animation library, or runtime dependency.
+React, TypeScript and Vite portfolio. The floating section dock uses the original Liquid Glass WebGL2 lens implementation.
 
-## Features
+## Local development
+```sh
+npm install
+npm run dev
+```
 
-- Semantic static portfolio content and navigation.
-- GitHub contribution summary fetched from a public contributions endpoint.
-- Live SimpMusic listening status, refreshed periodically.
-- Native HTML dialog for track details.
+## Production
+```sh
+npm run build
+npm run preview
+```
 
-## Local preview
-
-Open `index.html` in a browser. The live data sections require an internet connection.
-
-## Deployment
-
-GitHub Actions copies the static files and public assets into a Pages artifact and deploys them to GitHub Pages. No dependency installation or framework build is required.
+GitHub Actions builds `dist/` and deploys it to GitHub Pages. Liquid Glass source attribution and license are preserved in THIRD_PARTY_NOTICES.md and LICENSE.liquid-glass.

@@ -1,4 +1,4 @@
-name: Deploy static portfolio
+name: Deploy portfolio
 on:
   push:
     branches: [main]
@@ -16,15 +16,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - name: Assemble static site
-        run: |
-          mkdir -p _site/assets
-          cp index.html script.js _site/
-          cp -R public/. _site/assets/
-          touch _site/.nojekyll
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install
+      - run: npm run build
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: _site
+          path: dist
   deploy:
     needs: build
     environment:
