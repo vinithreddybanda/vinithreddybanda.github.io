@@ -1,4 +1,4 @@
-name: Build and deploy portfolio
+name: Deploy static portfolio
 on:
   push:
     branches: [main]
@@ -16,17 +16,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Install dependencies
-        run: npm install
-      - name: Type check and build Astro site
-        run: npm run build
+      - name: Assemble static site
+        run: |
+          mkdir -p _site/assets
+          cp index.html script.js _site/
+          cp -R public/. _site/assets/
+          touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: dist
+          path: _site
   deploy:
     needs: build
     environment:

@@ -1,32 +1,18 @@
 # Vinith Reddy Banda
 
-Personal portfolio built with Astro, React, TypeScript and Framer Motion.
+Personal portfolio built with semantic HTML and native JavaScript. It has no frontend framework, package manager, CSS framework, stylesheet, animation library, or runtime dependency.
 
-## Stack
+## Features
 
-- Astro for static site generation and routing.
-- React for the interactive command palette and live listening widget.
-- Framer Motion for command palette and listening-card transitions.
-- A live SimpMusic status widget that refreshes every 30 seconds and preserves the last played track.
-- Geist and DM Mono typography.
-- CSS for responsive layout and scroll-reveal motion.
+- Semantic static portfolio content and navigation.
+- GitHub contribution summary fetched from a public contributions endpoint.
+- Live SimpMusic listening status, refreshed periodically.
+- Native HTML dialog for track details.
 
-## Local development
+## Local preview
 
-```bash
-npm install
-npm run dev
-```
-
-## Production build
-
-```bash
-npm run build
-npm run preview
-```
+Open `index.html` in a browser. The live data sections require an internet connection.
 
 ## Deployment
 
-The GitHub Actions workflow in `.github/workflows/deploy.yml` builds the static site into `dist/` and deploys it to GitHub Pages whenever `main` is updated.
-
-Repository: https://github.com/vinithreddybanda/vinithreddybanda.github.io
+GitHub Actions copies the static files and public assets into a Pages artifact and deploys them to GitHub Pages. No dependency installation or framework build is required.
