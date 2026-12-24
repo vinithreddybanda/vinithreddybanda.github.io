@@ -10,7 +10,7 @@ export default function App(){
  const[active,setActive]=useState<Section>('home')
  useEffect(()=>{const nodes=sections.map(s=>document.getElementById(s.value)).filter((x):x is HTMLElement=>!!x);const observer=new IntersectionObserver(entries=>{const visible=entries.filter(e=>e.isIntersecting);if(!visible.length)return;const readingLine=window.innerHeight*.35;const closest=visible.reduce((best,current)=>Math.abs(current.boundingClientRect.top-readingLine)<Math.abs(best.boundingClientRect.top-readingLine)?current:best);setActive(closest.target.id as Section)},{rootMargin:'-20% 0px -40% 0px',threshold:0});nodes.forEach(n=>observer.observe(n));return()=>observer.disconnect()},[])
  const navigate=(id:Section)=>{setActive(id);document.getElementById(id)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
- const toggle=(e:React.MouseEvent<HTMLButtonElement>)=>turnTheme(theme==='dark'?'light':'dark',e.currentTarget,setTheme,{x:e.clientX,y:e.clientY})
+ const toggle=(e:React.MouseEvent<HTMLButtonElement>)=>turnTheme(theme==='dark'?'light':'dark',e.currentTarget,setTheme)
  return <>
  <header className="page-frame site-top"><a className="wordmark" href="#home">Vinith Reddy Banda</a><div className="top-meta"><span><i className="status-dot"/>Available for meaningful work</span><span>Hyderabad, India</span></div></header>
  <main className="page-frame">
