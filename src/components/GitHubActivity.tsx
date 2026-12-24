@@ -1,21 +1,99 @@
+import {useEffect,useMemo,useRef,useState} from 'react'
 import type {Theme} from '../theme'
 
 type Props={theme:Theme}
+type Contribution={date:string;count:number;level:0|1|2|3|4}
+type ApiResponse={total:Record<string,number>;contributions:Contribution[]}
+type Day=Contribution|null
 
-const palettes={
- light:'f0f0f1,dcdcdf,b8b8bd,85858c,29292e',
- dark:'202124,393a3f,62636a,999aa1,f0f0f2',
+const API='https://github-contributions-api.jogruber.de/v4/vinithreddybanda?y=all'
+
+function dateLabel(value:string){
+ return new Date(value+'T12:00:00').toLocaleDateString('en-IN',{weekday:'long',month:'long',day:'numeric',year:'numeric'})
 }
 
 export function GitHubActivity({theme}:Props){
- const dark=theme==='dark'
- const colors=dark?palettes.dark:palettes.light
- const src=`https://gh-heat.anishroy.com/api/vinithreddybanda/svg?colors=${colors}&darkMode=${dark}&transparent=true&shape=square&radius=5&cellSize=11&cellGap=3&showMonthLabels=true&showDayLabels=true&showLegend=true`
+ const[response,setResponse]=useState<ApiResponse|null>(null)
+ const[year,setYear]=useState(new Date().getFullYear())
+ const[selected,setSelected]=useState<Contribution|null>(null)
+ const[loading,setLoading]=useState(true)
+ const[error,setError]=useState(false)
+ const holdTimer=useRef<ReturnType<typeof setTimeout>|null>(null)
 
- return <div className="github-activity">
-  <a className="github-activity-link" href="https://github.com/vinithreddybanda" target="_blank" rel="noreferrer" aria-label="View GitHub profile and contribution history">
-   <img src={src} alt="GitHub contributions over the last 12 months, displayed as a monochrome rounded-square activity calendar." loading="lazy" />
-  </a>
-  <p className="github-activity-caption">Public contribution activity · <a href="https://github.com/vinithreddybanda" target="_blank" rel="noreferrer">View GitHub profile ↗</a></p>
+ useEffect(()=>{
+  const controller=new AbortController()
+  fetch(API,{signal:controller.signal})
+   .then(result=>{if(!result.ok)throw new Error('Contribution request failed');return result.json() as Promise<ApiResponse>})
+   .then(data=>{setResponse(data);const available=Object.keys(data.total).filter(key=>/^\\d{4}$/.test(key)).map(Number).sort((a,b)=>b-a);if(available.length)setYear(current=>available.includes(current)?current:available[0]);setLoading(false)})
+   .catch(reason=>{if(reason.name!=='AbortError'){setError(true);setLoading(false)}})
+  return()=>controller.abort()
+ },[])
+
+ const years=useMemo(()=>response?Object.keys(response.total).filter(key=>/^\\d{4}$/.test(key)).map(Number).sort((a,b)=>b-a):[],[response])
+ const calendar=useMemo(()=>{
+  if(!response)return {weeks:[] as Day[][],total:0}
+  const days=response.contributions.filter(day=>day.date.startsWith(String(year))).sort((a,b)=>a.date.localeCompare(b.date))
+  if(!days.length)return {weeks:[] as Day[][],total:response.total[String(year)]??0}
+  const first=new Date(year,0,1).getDay()
+  const weeks:Day[][]=[]
+  let week:Day[]=[]
+  for(let i=0;i<first;i++)week.push(null)
+  for(const day of days){week.push(day);if(week.length===7){weeks.push(week);week=[]}}
+  if(week.length){while(week.length<7)week.push(null);weeks.push(week)}
+  return {weeks,total:response.total[String(year)]??days.reduce((sum,day)=>sum+day.count,0)}
+ },[response,year])
+
+ const clearHold=()=>{if(holdTimer.current){clearTimeout(holdTimer.current);holdTimer.current=null}}
+ const startHold=(day:Contribution)=>{clearHold();holdTimer.current=setTimeout(()=>setSelected(day),420)}
+ const stopHold=()=>clearHold()
+
+ return <div className="github-activity" data-theme={theme}>
+  <div className="github-activity-topline">
+   <div className="github-activity-total" aria-live="polite">
+    <strong>{loading?'—':calendar.total.toLocaleString('en-IN')}</strong>
+    <span>contributions in {year}</span>
+   </div>
+   <label className="github-year-select">
+    <span className="sr-only">Select contribution year</span>
+    <select value={year} onChange={event=>{setYear(Number(event.target.value));setSelected(null)}} disabled={loading||years.length===0}>
+     {years.map(value=><option key={value} value={value}>{value}</option>)}
+    </select>
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+   </label>
+  </div>
+  {loading?<div className="github-activity-loading" aria-label="Loading GitHub activity"><span/><span/><span/><span/><span/><span/><span/></div>
+   :error?<p className="github-activity-state">Contribution history is temporarily unavailable. <a href="https://github.com/vinithreddybanda" target="_blank" rel="noreferrer">View GitHub profile ↗</a></p>
+   :calendar.weeks.length===0?<p className="github-activity-state">No public contribution history is available for this year.</p>
+   :<div className="github-activity-scroll">
+    <div className="github-activity-grid" style={{'--week-count':calendar.weeks.length} as React.CSSProperties}>
+     {calendar.weeks.map((week,index)=><div className="github-activity-week" key={index}>
+      {week.map((day,dayIndex)=>day?<button
+       key={day.date}
+       type="button"
+       className="github-activity-cell"
+       data-level={day.level}
+       aria-label={dateLabel(day.date)+': '+day.count+' contributions. Press and hold for details.'}
+       title={dateLabel(day.date)+': '+day.count+' contributions'}
+       onPointerDown={()=>startHold(day)}
+       onPointerUp={stopHold}
+       onPointerCancel={stopHold}
+       onPointerLeave={stopHold}
+       onContextMenu={event=>{event.preventDefault();setSelected(day)}}
+       onClick={()=>setSelected(current=>current?.date===day.date?null:day)}
+      />:<span className="github-activity-cell github-activity-cell-empty" key={'empty-'+index+'-'+dayIndex}/>)}
+     </div>)}
+    </div>
+   </div>}
+  {selected&&<div className="github-activity-tip" role="status" aria-live="polite">
+   <span className="github-activity-tip-mark" data-level={selected.level}/>
+   <span><strong>{selected.count.toLocaleString('en-IN')} {selected.count===1?'contribution':'contributions'}</strong><small>{dateLabel(selected.date)}</small></span>
+   <button type="button" onClick={()=>setSelected(null)} aria-label="Dismiss day details">×</button>
+  </div>}
+  <div className="github-activity-footer">
+   <span>Less</span>
+   <span className="github-activity-legend" aria-hidden="true">{[0,1,2,3,4].map(level=><i key={level} data-level={level}/>)}</span>
+   <span>More</span>
+   <a href="https://github.com/vinithreddybanda" target="_blank" rel="noreferrer">GitHub profile ↗</a>
+  </div>
  </div>
 }
