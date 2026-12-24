@@ -25,12 +25,12 @@ export function GitHubActivity({theme}:Props){
   const controller=new AbortController()
   fetch(API,{signal:controller.signal})
    .then(result=>{if(!result.ok)throw new Error('Contribution request failed');return result.json() as Promise<ApiResponse>})
-   .then(data=>{setResponse(data);const available=Object.keys(data.total).filter(key=>/^\\d{4}$/.test(key)).map(Number).sort((a,b)=>b-a);if(available.length)setYear(current=>available.includes(current)?current:available[0]);setLoading(false)})
+   .then(data=>{setResponse(data);const available=Object.keys(data.total).filter(key=>/^\d{4}$/.test(key)).map(Number).sort((a,b)=>b-a);if(available.length)setYear(current=>available.includes(current)?current:available[0]);setLoading(false)})
    .catch((reason:unknown)=>{if(!(reason instanceof Error)||reason.name!=='AbortError'){setError(true);setLoading(false)}})
   return()=>controller.abort()
  },[])
 
- const years=useMemo(()=>response?Object.keys(response.total).filter(key=>/^\\d{4}$/.test(key)).map(Number).sort((a,b)=>b-a):[],[response])
+ const years=useMemo(()=>response?Object.keys(response.total).filter(key=>/^\d{4}$/.test(key)).map(Number).sort((a,b)=>b-a):[],[response])
  const calendar=useMemo(()=>{
   if(!response)return {weeks:[] as Day[][],total:0}
   const days=response.contributions.filter(day=>day.date.startsWith(String(year))).sort((a,b)=>a.date.localeCompare(b.date))
