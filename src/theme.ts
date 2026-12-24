@@ -57,7 +57,7 @@ export function turnTheme(t:Theme,control:Element,update:(t:Theme)=>void,origin?
  sweep().then(({sweepFrom,sweepPage})=>{
   const source=sweepFrom(control,'center')
   const at=origin??source.at
-  const played=sweepPage({...source,at,from:'center',colors:null,tune:{...TURN,palette:PALETTE[t]},work:Promise.resolve(),change:()=>applyTheme(t,update)})
+  const played=sweepPage({...source,at,under:null,from:'center',colors:null,tune:{...TURN,palette:PALETTE[t]},work:Promise.resolve(),change:()=>applyTheme(t,update)})
   if(!played)applyTheme(t,update)
  },()=>applyTheme(t,update))
 }
