@@ -1,8 +1,9 @@
 import {useEffect,useState} from 'react'
+import {House,UserRound,BriefcaseBusiness,GraduationCap,Mail} from 'lucide-react'
 import {GlassTabs} from './components/liquid-glass/glass-tabs'
 import {GlassLayer} from './components/liquid-glass/glass-layer'
 import {turnTheme,warmTheme,type Theme} from './theme'
-const sections=[{value:'home',label:'Home'},{value:'about',label:'About'},{value:'work',label:'Work'},{value:'journey',label:'Journey'},{value:'contact',label:'Contact'}] as const
+const sections=[{value:'home',icon:<House aria-hidden="true"/>,'aria-label':'Home'},{value:'about',icon:<UserRound aria-hidden="true"/>,'aria-label':'About'},{value:'work',icon:<BriefcaseBusiness aria-hidden="true"/>,'aria-label':'Work'},{value:'journey',icon:<GraduationCap aria-hidden="true"/>,'aria-label':'Journey'},{value:'contact',icon:<Mail aria-hidden="true"/>,'aria-label':'Contact'}] as const
 type Section=(typeof sections)[number]['value']
 export default function App(){
  const[theme,setTheme]=useState<Theme>(()=>document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light')
