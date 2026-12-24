@@ -13,8 +13,7 @@
     "@ui-sdk/react": "0.1.0-beta.13",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "lucide-react": "^0.468.0",
-    "glimm": "0.4.1"
+    "lucide-react": "^0.468.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.3.3",
