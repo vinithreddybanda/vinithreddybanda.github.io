@@ -2,9 +2,11 @@ import {useState} from 'react'
 import {Github,Linkedin,Mail,Sun,Moon,ArrowUpRight,ArrowUp,Copy,Check,House,FolderKanban,BriefcaseBusiness,GraduationCap} from 'lucide-react'
 import {turnTheme,warmTheme,type Theme} from './theme'
 import {GlassTabs} from './components/liquid-glass/glass-tabs'
+import {GitHubActivity} from './components/GitHubActivity'
 
 const sections=[
  {id:'about',label:'About'},
+ {id:'activity',label:'GitHub activity'},
  {id:'work',label:'Selected work'},
  {id:'experience',label:'Experience'},
  {id:'education',label:'Education'},
@@ -36,6 +38,7 @@ export default function App(){
      <div className="docs-side-group">
       <p className="docs-side-label">Profile</p>
       <a className="docs-side-link" href="#about" aria-current={active==='about'?'location':undefined}>About me</a>
+      <a className="docs-side-link" href="#activity" aria-current={active==='activity'?'location':undefined}>GitHub activity</a>
       <a className="docs-side-link" href="#work" aria-current={active==='work'?'location':undefined}>Selected work</a>
      </div>
      <div className="docs-side-group">
@@ -74,6 +77,11 @@ export default function App(){
       <h2>About</h2>
       <p>I am an engineer interested in the space where reliable systems meet thoughtful interfaces. I work across Android, web applications and developer tooling, with a particular focus on performance, interaction quality and maintainable architecture.</p>
       <p>I care about how software behaves under real conditions: playback that does not break, interfaces that remain responsive, and systems whose complexity stays understandable.</p>
+     </section>
+     <section id="activity" className="docs-section github-activity-section">
+      <h2>GitHub activity</h2>
+      <p>A year of public contributions, shown in a quiet monochrome scale.</p>
+      <GitHubActivity theme={theme}/>
      </section>
      <section id="work" className="docs-section">
       <h2>Selected work</h2>
