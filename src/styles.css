@@ -709,3 +709,27 @@ details > summary::-webkit-details-marker {
  .github-activity-cell,.github-activity-tip {transition:none;animation:none;}
  .github-activity-loading span {animation:none;}
 }
+
+/* Keep the native year menu and its option list aligned with the active site theme. */
+.github-activity[data-theme='light'] .github-year-select select {
+  color-scheme: light;
+  background-color: var(--surface);
+  color: var(--foreground);
+}
+.github-activity[data-theme='dark'] .github-year-select select {
+  color-scheme: dark;
+  background-color: var(--surface);
+  color: var(--foreground);
+}
+.github-year-select select option {
+  background-color: var(--surface);
+  color: var(--foreground);
+}
+.github-year-select select:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+.github-year-select select:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
