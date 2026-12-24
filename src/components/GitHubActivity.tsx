@@ -19,6 +19,7 @@ export function GitHubActivity({theme}:Props){
  const[loading,setLoading]=useState(true)
  const[error,setError]=useState(false)
  const holdTimer=useRef<ReturnType<typeof setTimeout>|null>(null)
+ const didLongPress=useRef(false)
 
  useEffect(()=>{
   const controller=new AbortController()
@@ -44,7 +45,7 @@ export function GitHubActivity({theme}:Props){
  },[response,year])
 
  const clearHold=()=>{if(holdTimer.current){clearTimeout(holdTimer.current);holdTimer.current=null}}
- const startHold=(day:Contribution)=>{clearHold();holdTimer.current=setTimeout(()=>setSelected(day),420)}
+ const startHold=(day:Contribution)=>{clearHold();didLongPress.current=false;holdTimer.current=setTimeout(()=>{didLongPress.current=true;setSelected(day)},420)}
  const stopHold=()=>clearHold()
 
  return <div className="github-activity" data-theme={theme}>
@@ -79,7 +80,7 @@ export function GitHubActivity({theme}:Props){
        onPointerCancel={stopHold}
        onPointerLeave={stopHold}
        onContextMenu={event=>{event.preventDefault();setSelected(day)}}
-       onClick={()=>setSelected(current=>current?.date===day.date?null:day)}
+       onClick={()=>{if(didLongPress.current){didLongPress.current=false;return}setSelected(current=>current?.date===day.date?null:day)}}
       />:<span className="github-activity-cell github-activity-cell-empty" key={'empty-'+index+'-'+dayIndex}/>)}
      </div>)}
     </div>
