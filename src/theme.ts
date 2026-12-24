@@ -1,0 +1,7 @@
+export type Theme='light'|'dark'
+const TURN={look:'band' as const,gather:620,hold:1,strike:1,snap:440,release:220,run:2700,tight:28,curve:.12,alpha:1.1,brightness:1.15,dim:1.15,swell:.15,tones:0,soft:1.2,dusk:.09}
+const PALETTE={dark:{a:[.6845,.4668,.5485],b:[.3523,.3275,.4449],c:[.5,.5,.5],d:[.8777,.2144,.525]},light:{a:[.2145,.5587,.8347],b:[.258,.2285,.173],c:[.5,.5,.5],d:[.3511,.9302,.6401]}}
+const sweep=()=>import('./components/liquid-glass/glass-sweep')
+export const warmTheme=()=>void sweep().catch(()=>{})
+function applyTheme(t:Theme,update:(t:Theme)=>void){document.documentElement.setAttribute('data-theme',t);document.documentElement.style.colorScheme=t;document.querySelector('meta[name="theme-color"]')?.setAttribute('content',t==='dark'?'#08090a':'#fbfbfc');try{localStorage.setItem('portfolio-theme',t)}catch{}update(t);const swap=new ResizeObserver(()=>{swap.disconnect();for(const a of document.getAnimations())if(a instanceof CSSTransition)a.finish()});swap.observe(document.documentElement)}
+export function turnTheme(t:Theme,control:Element,update:(t:Theme)=>void){sweep().then(({sweepFrom,sweepPage})=>{const{at,keep,above}=sweepFrom(control,'center');const played=sweepPage({at,keep,above,from:'top',colors:null,tune:{...TURN,palette:PALETTE[t]},work:Promise.resolve(),change:()=>applyTheme(t,update)});if(!played)applyTheme(t,update)},()=>applyTheme(t,update))}
