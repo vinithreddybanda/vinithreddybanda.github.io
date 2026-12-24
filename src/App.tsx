@@ -1,6 +1,7 @@
 import {useEffect,useState} from 'react'
-import {Github,Linkedin,Mail,Sun,Moon,ArrowUpRight,ArrowUp,FileText,Copy,Check} from 'lucide-react'
+import {Github,Linkedin,Mail,Sun,Moon,ArrowUpRight,ArrowUp,Copy,Check,House,FolderKanban,BriefcaseBusiness,GraduationCap} from 'lucide-react'
 import {turnTheme,warmTheme,type Theme} from './theme'
+import {GlassTabs} from './components/liquid-glass/glass-tabs'
 
 const sections=[
  {id:'about',label:'About'},
@@ -35,19 +36,10 @@ export default function App(){
   <header className="docs-header">
    <div className="docs-header-inner">
     <a href="#top" className="docs-wordmark"><span>Vinith</span><strong>Reddy Banda</strong></a>
-    <nav className="docs-nav" aria-label="Main navigation">
-     <a href="#about" aria-current={active==='about'?'location':undefined}>About</a>
-     <a href="#work" aria-current={active==='work'?'location':undefined}>Work</a>
-     <a href="#experience" aria-current={active==='experience'?'location':undefined}>Experience</a>
-     <a href="#contact" aria-current={active==='contact'?'location':undefined}>Contact</a>
-    </nav>
     <div className="docs-header-actions">
      <a className="docs-icon-button" href="https://github.com/vinithreddybanda" target="_blank" rel="noreferrer" aria-label="GitHub"><Github/></a>
      <button className="docs-icon-button" onPointerEnter={warmTheme} onFocus={warmTheme} onClick={toggle} aria-label={theme==='dark'?'Switch to light theme':'Switch to dark theme'}>{theme==='dark'?<Sun/>:<Moon/>}</button>
     </div>
-    <nav className="docs-mobile-nav" aria-label="Mobile navigation">
-     {sections.map(s=><a key={s.id} href={'#'+s.id} aria-current={active===s.id?'location':undefined}>{s.label}</a>)}
-    </nav>
    </div>
   </header>
   <div id="top" className="docs-frame docs-layout">
@@ -152,5 +144,21 @@ export default function App(){
    </div>
    <div className="docs-footer-bottom"><div className="docs-footer-bottom-inner"><span>© {new Date().getFullYear()} Vinith Reddy Banda</span><span className="docs-footer-stack">React · WebGL2 · UI SDK</span><a href="#top">Back to top ↑</a></div></div>
   </footer>
+  <div className="portfolio-dock" aria-label="Portfolio navigation">
+   <GlassTabs
+    aria-label="Navigate portfolio sections"
+    value={active}
+    onValueChange={(id)=>document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'})}
+    size="lg"
+    surface="hybrid"
+    options={[
+     {value:'about',label:'',icon:<House/>, 'aria-label':'About'},
+     {value:'work',label:'',icon:<FolderKanban/>, 'aria-label':'Selected work'},
+     {value:'experience',label:'',icon:<BriefcaseBusiness/>, 'aria-label':'Experience'},
+     {value:'education',label:'',icon:<GraduationCap/>, 'aria-label':'Education'},
+     {value:'contact',label:'',icon:<Mail/>, 'aria-label':'Contact'},
+    ]}
+   />
+  </div>
  </>
 }
