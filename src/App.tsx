@@ -1,6 +1,7 @@
 import {useEffect,useState} from 'react'
 import {Github,Linkedin,Mail,Sun,Moon,ArrowUpRight,ArrowUp,FileText,Copy,Check} from 'lucide-react'
-import {turnTheme,warmTheme,type Theme} from './theme'
+import {setTheme as applyTheme,warmTheme,type Theme} from './theme'
+import {GlassActionButton} from './components/liquid-glass/glass-action-button'
 
 const sections=[
  {id:'about',label:'About'},
@@ -43,7 +44,22 @@ export default function App(){
     </nav>
     <div className="docs-header-actions">
      <a className="docs-icon-button" href="https://github.com/vinithreddybanda" target="_blank" rel="noreferrer" aria-label="GitHub"><Github/></a>
-     <button className="docs-icon-button" onPointerEnter={warmTheme} onFocus={warmTheme} onClick={toggle} aria-label={theme==='dark'?'Switch to light theme':'Switch to dark theme'}>{theme==='dark'?<Sun/>:<Moon/>}</button>
+     <GlassActionButton
+      size="sm"
+      material="tinted"
+      className="docs-theme-action"
+      onPointerEnter={warmTheme}
+      onFocus={warmTheme}
+      pendingLabel="Switching"
+      successLabel="Changed"
+      resetAfter={900}
+      onAction={() => Promise.resolve()}
+      icon={theme==='dark'?<Sun/>:<Moon/>}
+      sweep={{from:'center',colors:null,change:()=>applyTheme(theme==='dark'?'light':'dark',setTheme)}}
+      aria-label={theme==='dark'?'Switch to light theme':'Switch to dark theme'}
+     >
+      Theme
+     </GlassActionButton>
     </div>
     <nav className="docs-mobile-nav" aria-label="Mobile navigation">
      {sections.map(s=><a key={s.id} href={'#'+s.id} aria-current={active===s.id?'location':undefined}>{s.label}</a>)}
