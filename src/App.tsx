@@ -1,33 +1,156 @@
 import {useEffect,useState} from 'react'
-import {House,UserRound,BriefcaseBusiness,GraduationCap,Mail} from 'lucide-react'
-import {GlassTabs} from './components/liquid-glass/glass-tabs'
-import {GlassLayer} from './components/liquid-glass/glass-layer'
+import {Github,Linkedin,Mail,Sun,Moon,ArrowUpRight,ArrowUp,FileText,Copy,Check} from 'lucide-react'
 import {turnTheme,warmTheme,type Theme} from './theme'
-const sections=[{value:'home',icon:<House aria-hidden="true"/>,'aria-label':'Home'},{value:'about',icon:<UserRound aria-hidden="true"/>,'aria-label':'About'},{value:'work',icon:<BriefcaseBusiness aria-hidden="true"/>,'aria-label':'Work'},{value:'journey',icon:<GraduationCap aria-hidden="true"/>,'aria-label':'Journey'},{value:'contact',icon:<Mail aria-hidden="true"/>,'aria-label':'Contact'}] as const
-type Section=(typeof sections)[number]['value']
+
+const sections=[
+ {id:'about',label:'About'},
+ {id:'work',label:'Selected work'},
+ {id:'experience',label:'Experience'},
+ {id:'education',label:'Education'},
+ {id:'contact',label:'Contact'},
+]
+const projects=[
+ {name:'Prettify',url:'https://github.com/vinithreddybanda/prettify',description:'An open-source Android music experience focused on reliable playback, careful interaction design and a cohesive native interface.'},
+ {name:'CareSchedule',url:'https://github.com/vinithreddybanda',description:'A healthcare scheduling platform with role-based workflows, REST APIs and scheduling logic designed to prevent provider double-bookings.'},
+ {name:'Journal AI',url:'https://github.com/vinithreddybanda/journalai',description:'An AI-assisted journaling application built with Next.js, Supabase and Groq, with mood analysis and a containerized deployment pipeline.'},
+ {name:'Hearth',url:'https://github.com/vinithreddybanda',description:'A sustainability-focused social map for discovering local places, reporting civic issues and organizing community volunteering.'},
+ {name:'Thalassemia Blood Warriors',url:'https://github.com/vinithreddybanda',description:'An AI-for-good hackathon project using Azure OpenAI and retrieval-augmented generation to support blood-donor discovery and emergency coordination.'},
+]
 export default function App(){
  const[theme,setTheme]=useState<Theme>(()=>document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light')
- const[active,setActive]=useState<Section>('home')
- useEffect(()=>{const nodes=sections.map(s=>document.getElementById(s.value)).filter((x):x is HTMLElement=>!!x);const observer=new IntersectionObserver(entries=>{const visible=entries.filter(e=>e.isIntersecting);if(!visible.length)return;const readingLine=window.innerHeight*.35;const closest=visible.reduce((best,current)=>Math.abs(current.boundingClientRect.top-readingLine)<Math.abs(best.boundingClientRect.top-readingLine)?current:best);setActive(closest.target.id as Section)},{rootMargin:'-20% 0px -40% 0px',threshold:0});nodes.forEach(n=>observer.observe(n));return()=>observer.disconnect()},[])
- const navigate=(id:Section)=>{setActive(id);document.getElementById(id)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
+ const[active,setActive]=useState('about')
+ const[copyState,setCopyState]=useState(false)
+ useEffect(()=>{
+  const elements=sections.map(s=>document.getElementById(s.id)).filter((x):x is HTMLElement=>!!x)
+  const observer=new IntersectionObserver(entries=>{
+   const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top)
+   if(visible[0])setActive(visible[0].target.id)
+  },{rootMargin:'-88px 0px -60% 0px'})
+  elements.forEach(e=>observer.observe(e))
+  return()=>observer.disconnect()
+ },[])
  const toggle=(e:React.MouseEvent<HTMLButtonElement>)=>turnTheme(theme==='dark'?'light':'dark',e.currentTarget,setTheme)
+ const copy=async()=>{try{await navigator.clipboard.writeText(window.location.href);setCopyState(true);window.setTimeout(()=>setCopyState(false),1400)}catch{}}
  return <>
- <header className="page-frame site-top"><a className="wordmark" href="#home">Vinith Reddy Banda</a><div className="top-meta"><span><i className="status-dot"/>Available for meaningful work</span><span>Hyderabad, India</span></div></header>
- <main className="page-frame">
- <section id="home" className="hero" aria-labelledby="hero-title"><p className="eyebrow"><i className="status-dot"/>Software Engineer · Hyderabad, India</p><h1 id="hero-title"><span>Vinith Reddy</span><span>Banda.</span></h1><p className="hero-copy">Usually building something, or listening to something. I build across Android, web and developer tooling, with a focus on thoughtful details and reliable experiences.</p><div className="hero-links"><a href="https://github.com/vinithreddybanda" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/vinithreddybanda/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="mailto:vinithreddybanda@gmail.com">Email ↗</a></div><span className="scroll-note">Scroll to explore ↓</span></section>
- <section id="about" className="content-section"><div className="section-kicker">01 / About</div><div className="section-body"><h2>Clarity in complexity.</h2><p>I look beneath the surface, finding clarity in complexity and exploring the space where thoughtful ideas become tangible solutions.</p><p>For me, engineering is not just about making things work. It is about questioning how things can work better, building with intention, and caring about the small details that shape the experience.</p><p>I build across Android, web and developer tooling. I enjoy understanding unfamiliar codebases, improving existing software and contributing to projects that people actually use.</p></div></section>
- <section id="work" className="content-section"><div className="section-kicker">02 / Selected work</div><div className="section-body"><h2>Things I've built.</h2><div className="project-list">
- <article className="project-row"><span className="project-index">01</span><h3 className="project-name"><a href="https://github.com/vinithreddybanda/SimpMusic" target="_blank" rel="noreferrer">SimpMusic</a></h3><p className="project-description">An open-source music player built around YouTube Music. Focused on search reliability, playback flows and a coherent Android experience.</p><span className="project-arrow">↗</span></article>
- <article className="project-row"><span className="project-index">02</span><h3 className="project-name"><a href="https://github.com/vinithreddybanda/WhatsapStatusSaver" target="_blank" rel="noreferrer">WhatsApp Status Saver</a></h3><p className="project-description">A media-first Android gallery for browsing, saving and sharing WhatsApp statuses, with natural image sizing and fast interactions.</p><span className="project-arrow">↗</span></article>
- <article className="project-row"><span className="project-index">03</span><h3 className="project-name"><a href="https://github.com/vinithreddybanda/saturn" target="_blank" rel="noreferrer">Saturn</a></h3><p className="project-description">A Rust-powered Discord bot for cross-server communication, relaying messages and keeping edits, reactions and media in sync.</p><span className="project-arrow">↗</span></article>
- <article className="project-row"><span className="project-index">04</span><h3 className="project-name"><a href="https://github.com/vinithreddybanda/journalai" target="_blank" rel="noreferrer">Journal AI</a></h3><p className="project-description">An AI-assisted journaling project exploring a practical full-stack workflow with Supabase, Groq and a containerized deployment pipeline.</p><span className="project-arrow">↗</span></article>
- <article className="project-row"><span className="project-index">05</span><h3 className="project-name"><a href="https://github.com/vinithreddybanda/livevoicex" target="_blank" rel="noreferrer">LiveVoiceX</a></h3><p className="project-description">A real-time multilingual voice experience built with React, TypeScript and Deepgram speech recognition.</p><span className="project-arrow">↗</span></article>
- </div></div></section>
- <section id="journey" className="content-section"><div className="section-kicker">03 / Journey</div><div className="section-body"><h2>Experience & education.</h2><div className="journey-grid"><div className="journey-group"><h3>Experience</h3><article className="journey-item"><h4>Cognizant</h4><p>Software Developer · Programmer Analyst (PA) · Intern</p></article></div><div className="journey-group"><h3>Education</h3><article className="journey-item"><h4><a href="https://www.cbit.ac.in/" target="_blank" rel="noreferrer">Chaitanya Bharathi Institute of Technology ↗</a></h4><p>B.E. · Information Technology<br/>2023–2026 · Hyderabad, Telangana · CGPA 8.43</p></article><article className="journey-item"><h4><a href="https://gptwgl.dte.telangana.gov.in/" target="_blank" rel="noreferrer">Government Polytechnic College, Warangal ↗</a></h4><p>Diploma · Computer Engineering<br/>Warangal, Telangana · CGPA 9.74</p></article></div></div></div></section>
- <section id="contact" className="content-section"><div className="section-kicker">04 / Contact</div><div className="section-body"><h2>Let's make something meaningful.</h2><p>Have something in mind? Open to meaningful collaborations and interesting problems.</p><div className="contact-line"><a href="mailto:vinithreddybanda@gmail.com">vinithreddybanda@gmail.com ↗</a><span className="section-kicker">Get in touch</span></div></div></section>
- <footer className="site-footer"><span>© {new Date().getFullYear()} Vinith Reddy Banda</span><span>Built with care.</span></footer>
- </main>
- <div className="dock-position"><div className="portfolio-dock"><GlassTabs aria-label="Portfolio sections" value={active} onValueChange={v=>navigate(v as Section)} options={sections} size="md"/></div>
- <button type="button" className="theme-button" aria-label={theme==='dark'?'Switch to light appearance':'Switch to dark appearance'} onPointerEnter={warmTheme} onFocus={warmTheme} onClick={toggle}><GlassLayer material="clear"/><svg className="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.7"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42" strokeLinecap="round"/></svg><svg className="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.3A8.7 8.7 0 0 1 8.7 3.8 8.9 8.9 0 1 0 20.2 15.3Z" strokeLinecap="round" strokeLinejoin="round"/></svg></button></div>
+  <header className="docs-header">
+   <div className="docs-header-inner">
+    <a href="#top" className="docs-wordmark"><span>Vinith</span><strong>Reddy Banda</strong></a>
+    <nav className="docs-nav" aria-label="Main navigation">
+     <a href="#about" aria-current={active==='about'?'location':undefined}>About</a>
+     <a href="#work" aria-current={active==='work'?'location':undefined}>Work</a>
+     <a href="#experience" aria-current={active==='experience'?'location':undefined}>Experience</a>
+     <a href="#contact" aria-current={active==='contact'?'location':undefined}>Contact</a>
+    </nav>
+    <div className="docs-header-actions">
+     <a className="docs-icon-button" href="https://github.com/vinithreddybanda" target="_blank" rel="noreferrer" aria-label="GitHub"><Github/></a>
+     <button className="docs-icon-button" onPointerEnter={warmTheme} onFocus={warmTheme} onClick={toggle} aria-label={theme==='dark'?'Switch to light theme':'Switch to dark theme'}>{theme==='dark'?<Sun/>:<Moon/>}</button>
+    </div>
+    <nav className="docs-mobile-nav" aria-label="Mobile navigation">
+     {sections.map(s=><a key={s.id} href={'#'+s.id} aria-current={active===s.id?'location':undefined}>{s.label}</a>)}
+    </nav>
+   </div>
+  </header>
+  <div id="top" className="docs-frame docs-layout">
+   <aside className="docs-sidebar">
+    <nav className="docs-side-scroll" aria-label="Portfolio sections">
+     <div className="docs-side-group">
+      <p className="docs-side-label">Profile</p>
+      <a className="docs-side-link" href="#about" aria-current={active==='about'?'location':undefined}>About me</a>
+      <a className="docs-side-link" href="#work" aria-current={active==='work'?'location':undefined}>Selected work</a>
+     </div>
+     <div className="docs-side-group">
+      <p className="docs-side-label">Background</p>
+      <a className="docs-side-link" href="#experience" aria-current={active==='experience'?'location':undefined}>Experience</a>
+      <a className="docs-side-link" href="#education" aria-current={active==='education'?'location':undefined}>Education</a>
+     </div>
+     <div className="docs-side-group">
+      <p className="docs-side-label">Elsewhere</p>
+      <a className="docs-side-link" href="https://github.com/vinithreddybanda" target="_blank" rel="noreferrer">GitHub ↗</a>
+      <a className="docs-side-link" href="https://www.linkedin.com/in/vinithreddybanda/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+      <a className="docs-side-link" href="mailto:vinithreddybanda@gmail.com">Email ↗</a>
+     </div>
+    </nav>
+    <div style={{paddingTop:16}}>
+     <div style={{border:'1px solid var(--border)',borderRadius:12,padding:14,background:'var(--surface)'}}>
+      <p style={{margin:'0 0 7px',fontSize:12,fontWeight:550}}>Currently building</p>
+      <p style={{margin:0,color:'var(--muted-foreground)',fontSize:12,lineHeight:1.6}}>Prettify · Android music player</p>
+     </div>
+    </div>
+   </aside>
+   <main className="docs-main">
+    <article className="docs-article">
+     <header className="docs-article-head">
+      <p className="docs-crumb">Portfolio / Introduction</p>
+      <h1 className="docs-title">Vinith Reddy Banda</h1>
+      <p className="docs-description">Software engineer building considered experiences across Android, web and developer tooling.</p>
+      <div className="docs-actions">
+       <a className="docs-action" href="https://github.com/vinithreddybanda" target="_blank" rel="noreferrer"><Github size={14}/>GitHub</a>
+       <a className="docs-action" href="https://www.linkedin.com/in/vinithreddybanda/" target="_blank" rel="noreferrer"><Linkedin size={14}/>LinkedIn</a>
+       <a className="docs-action" href="mailto:vinithreddybanda@gmail.com"><Mail size={14}/>Contact</a>
+       <button className="docs-action" onClick={copy}>{copyState?<Check size={14}/>:<Copy size={14}/>} {copyState?'Copied':'Copy link'}</button>
+      </div>
+     </header>
+     <section id="about" className="docs-section">
+      <h2>About</h2>
+      <p>I am an engineer interested in the space where reliable systems meet thoughtful interfaces. I work across Android, web applications and developer tooling, with a particular focus on performance, interaction quality and maintainable architecture.</p>
+      <p>I care about how software behaves under real conditions: playback that does not break, interfaces that remain responsive, and systems whose complexity stays understandable.</p>
+     </section>
+     <section id="work" className="docs-section">
+      <h2>Selected work</h2>
+      <p>A selection of projects and experiments. Each one is built to solve a concrete problem, not to inflate a feature list.</p>
+      <div className="docs-project-list">
+       {projects.map((p,i)=><article className="docs-project" key={p.name}>
+        <span className="docs-project-index">{String(i+1).padStart(2,'0')}</span>
+        <h3 className="docs-project-title"><a href={p.url} target="_blank" rel="noreferrer">{p.name}</a></h3>
+        <p className="docs-project-description">{p.description}</p>
+        <a className="docs-project-arrow" href={p.url} target="_blank" rel="noreferrer" aria-label={'Open '+p.name}><ArrowUpRight size={14}/></a>
+       </article>)}
+      </div>
+     </section>
+     <section id="experience" className="docs-section">
+      <h2>Experience</h2>
+      <div className="docs-entry">
+       <h3>Cognizant Technology Solutions</h3>
+       <p>.NET Full Stack Intern · February 2026 – May 2026</p>
+       <p>Worked across ASP.NET Core, React, Entity Framework Core, SQL Server and REST APIs, contributing to full-stack application development.</p>
+      </div>
+     </section>
+     <section id="education" className="docs-section">
+      <h2>Education</h2>
+      <div className="docs-columns">
+       <div className="docs-column">
+        <p className="docs-column-label">Bachelor's degree</p>
+        <article className="docs-entry"><h3>Chaitanya Bharati Institute of Technology</h3><p>B.E. · Information Technology<br/>2022–2026 · Hyderabad, India<br/>CGPA 8.43</p></article>
+       </div>
+       <div className="docs-column">
+        <p className="docs-column-label">Diploma</p>
+        <article className="docs-entry"><h3>Government Polytechnic, Warangal</h3><p>Computer Engineering<br/>2020–2023 · Warangal, India<br/>CGPA 9.74</p></article>
+       </div>
+      </div>
+     </section>
+     <section id="contact" className="docs-section">
+      <h2>Contact</h2>
+      <p>For thoughtful collaborations, engineering opportunities or a conversation about building better software.</p>
+      <div className="docs-contact"><a href="mailto:vinithreddybanda@gmail.com">vinithreddybanda@gmail.com ↗</a><span className="docs-crumb">Open to meaningful work</span></div>
+     </section>
+    </article>
+    <aside className="docs-toc">
+     <p className="docs-toc-label">On this page</p>
+     <nav className="docs-toc-list" aria-label="On this page">
+      {sections.map(s=><a key={s.id} href={'#'+s.id} aria-current={active===s.id?'location':undefined}>{s.label}</a>)}
+     </nav>
+     <a href="#top" className="docs-back-top"><ArrowUp size={13}/>Back to top</a>
+    </aside>
+   </main>
+  </div>
+  <footer className="docs-footer">
+   <div className="docs-footer-grid">
+    <div className="docs-footer-brand"><a className="docs-wordmark" href="#top"><span>Vinith</span><strong>Reddy Banda</strong></a><p>Software engineer building thoughtful products and reliable experiences.</p></div>
+    <nav className="docs-footer-group"><strong>Portfolio</strong><a href="#about">About</a><a href="#work">Selected work</a><a href="#experience">Experience</a><a href="#education">Education</a></nav>
+    <nav className="docs-footer-group"><strong>Elsewhere</strong><a href="https://github.com/vinithreddybanda">GitHub</a><a href="https://www.linkedin.com/in/vinithreddybanda/">LinkedIn</a><a href="mailto:vinithreddybanda@gmail.com">Email</a></nav>
+    <nav className="docs-footer-group"><strong>Current focus</strong><a href="https://github.com/vinithreddybanda/prettify">Prettify · Android</a><a href="https://github.com/vinithreddybanda/journalai">Journal AI</a></nav>
+   </div>
+   <div className="docs-footer-bottom"><div className="docs-footer-bottom-inner"><span>© {new Date().getFullYear()} Vinith Reddy Banda</span><span className="docs-footer-stack">React · WebGL2 · UI SDK</span><a href="#top">Back to top ↑</a></div></div>
+  </footer>
  </>
 }
