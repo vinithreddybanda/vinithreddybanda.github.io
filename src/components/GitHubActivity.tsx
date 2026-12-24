@@ -20,6 +20,10 @@ export function GitHubActivity({theme}:Props){
  const[error,setError]=useState(false)
  const holdTimer=useRef<ReturnType<typeof setTimeout>|null>(null)
  const didLongPress=useRef(false)
+ const [yearMenuOpen,setYearMenuOpen]=useState(false)
+ const yearMenuRef=useRef<HTMLDivElement>(null)
+ const yearTriggerRef=useRef<HTMLButtonElement>(null)
+ const yearOptionRefs=useRef<Array<HTMLButtonElement|null>>([])
 
  useEffect(()=>{
   const controller=new AbortController()
@@ -47,6 +51,35 @@ export function GitHubActivity({theme}:Props){
  const clearHold=()=>{if(holdTimer.current){clearTimeout(holdTimer.current);holdTimer.current=null}}
  const startHold=(day:Contribution)=>{clearHold();didLongPress.current=false;holdTimer.current=setTimeout(()=>{didLongPress.current=true;setSelected(day)},420)}
  const stopHold=()=>clearHold()
+ useEffect(()=>{
+  if(!yearMenuOpen)return
+  yearOptionRefs.current[0]?.focus()
+  const closeOutside=(event:PointerEvent)=>{
+   if(!yearMenuRef.current?.contains(event.target as Node))setYearMenuOpen(false)
+  }
+  const closeEscape=(event:KeyboardEvent)=>{
+   if(event.key==='Escape'){setYearMenuOpen(false);yearTriggerRef.current?.focus()}
+  }
+  document.addEventListener('pointerdown',closeOutside)
+  document.addEventListener('keydown',closeEscape)
+  return()=>{document.removeEventListener('pointerdown',closeOutside);document.removeEventListener('keydown',closeEscape)}
+ },[yearMenuOpen])
+ const chooseYear=(value:number)=>{
+  setYear(value)
+  setSelected(null)
+  setYearMenuOpen(false)
+  yearTriggerRef.current?.focus()
+ }
+ const moveYearFocus=(event:React.KeyboardEvent<HTMLButtonElement>,index:number)=>{
+  let next=index
+  if(event.key==='ArrowDown')next=(index+1)%years.length
+  else if(event.key==='ArrowUp')next=(index-1+years.length)%years.length
+  else if(event.key==='Home')next=0
+  else if(event.key==='End')next=years.length-1
+  else return
+  event.preventDefault()
+  yearOptionRefs.current[next]?.focus()
+ }
 
  return <div className="github-activity" data-theme={theme}>
   <div className="github-activity-topline">
@@ -54,13 +87,38 @@ export function GitHubActivity({theme}:Props){
     <strong>{loading?'—':calendar.total.toLocaleString('en-IN')}</strong>
     <span>contributions in {year}</span>
    </div>
-   <label className="github-year-select">
-    <span className="sr-only">Select contribution year</span>
-    <select value={year} onChange={event=>{setYear(Number(event.target.value));setSelected(null)}} disabled={loading||years.length===0}>
-     {years.map(value=><option key={value} value={value}>{value}</option>)}
-    </select>
-    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
-   </label>
+   <div className="github-year-select" ref={yearMenuRef}>
+    <button
+     ref={yearTriggerRef}
+     className="github-year-trigger"
+     type="button"
+     aria-haspopup="listbox"
+     aria-expanded={yearMenuOpen}
+     aria-controls="github-year-options"
+     disabled={loading||years.length===0}
+     onClick={()=>setYearMenuOpen(open=>!open)}
+     onKeyDown={event=>{if(event.key==='ArrowDown'||event.key==='Enter'||event.key===' '){event.preventDefault();setYearMenuOpen(true)}}}
+    >
+     <span>{year}</span>
+     <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+    </button>
+    <div id="github-year-options" className="github-year-menu" role="listbox" aria-label="Contribution year" data-open={yearMenuOpen}>
+     {years.map((value,index)=><button
+      key={value}
+      ref={node=>{yearOptionRefs.current[index]=node}}
+      type="button"
+      role="option"
+      aria-selected={year===value}
+      tabIndex={year===value?0:-1}
+      className="github-year-option"
+      onClick={()=>chooseYear(value)}
+      onKeyDown={event=>moveYearFocus(event,index)}
+     >
+      <span>{value}</span>
+      {year===value&&<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8 3 3 7-7"/></svg>}
+     </button>)}
+    </div>
+   </div>
   </div>
   {loading?<div className="github-activity-loading" aria-label="Loading GitHub activity"><span/><span/><span/><span/><span/><span/><span/></div>
    :error?<p className="github-activity-state">Contribution history is temporarily unavailable. <a href="https://github.com/vinithreddybanda" target="_blank" rel="noreferrer">View GitHub profile ↗</a></p>
