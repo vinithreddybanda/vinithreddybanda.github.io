@@ -1,4 +1,4 @@
-import {useEffect,useMemo,useRef,useState} from 'react'
+import {useEffect,useMemo,useRef,useState,type CSSProperties} from 'react'
 import type {Theme} from '../theme'
 
 type Props={theme:Theme}
@@ -25,7 +25,7 @@ export function GitHubActivity({theme}:Props){
   fetch(API,{signal:controller.signal})
    .then(result=>{if(!result.ok)throw new Error('Contribution request failed');return result.json() as Promise<ApiResponse>})
    .then(data=>{setResponse(data);const available=Object.keys(data.total).filter(key=>/^\\d{4}$/.test(key)).map(Number).sort((a,b)=>b-a);if(available.length)setYear(current=>available.includes(current)?current:available[0]);setLoading(false)})
-   .catch(reason=>{if(reason.name!=='AbortError'){setError(true);setLoading(false)}})
+   .catch((reason:unknown)=>{if(!(reason instanceof Error)||reason.name!=='AbortError'){setError(true);setLoading(false)}})
   return()=>controller.abort()
  },[])
 
@@ -65,7 +65,7 @@ export function GitHubActivity({theme}:Props){
    :error?<p className="github-activity-state">Contribution history is temporarily unavailable. <a href="https://github.com/vinithreddybanda" target="_blank" rel="noreferrer">View GitHub profile ↗</a></p>
    :calendar.weeks.length===0?<p className="github-activity-state">No public contribution history is available for this year.</p>
    :<div className="github-activity-scroll">
-    <div className="github-activity-grid" style={{'--week-count':calendar.weeks.length} as React.CSSProperties}>
+    <div className="github-activity-grid" style={{'--week-count':calendar.weeks.length} as CSSProperties}>
      {calendar.weeks.map((week,index)=><div className="github-activity-week" key={index}>
       {week.map((day,dayIndex)=>day?<button
        key={day.date}
