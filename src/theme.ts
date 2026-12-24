@@ -38,7 +38,7 @@ const PALETTE = {
 const sweep = () => import('./components/liquid-glass/glass-sweep')
 export const warmTheme = () => void sweep().catch(() => {})
 
-function setTheme(t: Theme, update: (t: Theme) => void) {
+export function setTheme(t: Theme, update: (t: Theme) => void) {
   document.documentElement.setAttribute('data-theme', t)
   document.documentElement.style.colorScheme = t
   for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
