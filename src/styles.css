@@ -473,6 +473,7 @@ details > summary::-webkit-details-marker {
 }
 
 
+/* Portfolio composition, using the upstream Liquid Glass site tokens above. */
 :root { --page-max:1120px; --page-pad:clamp(22px,5vw,72px); }
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; scroll-padding-top:6rem; }
