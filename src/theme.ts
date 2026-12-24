@@ -65,7 +65,7 @@ function setTheme(t: Theme, update: (t: Theme) => void) {
 export function turnTheme(t: Theme, control: Element, update: (t: Theme) => void) {
   sweep().then(
     ({ sweepFrom, sweepPage }) => {
-      const { at, keep, above } = sweepFrom(control, 'center')
+      const { at, keep, above } = sweepFrom(control, 'top')
       const played = sweepPage({
         at,
         keep,
