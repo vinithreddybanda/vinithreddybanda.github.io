@@ -642,3 +642,47 @@ details > summary::-webkit-details-marker {
 @media(prefers-reduced-motion:reduce) {
   .portfolio-dock { filter:none; }
 }
+
+
+/* GitHub activity calendar — monochrome and responsive within the docs column. */
+.github-activity {
+  width:100%;
+  min-width:0;
+  overflow:hidden;
+  padding:14px 12px 10px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--surface);
+}
+.github-activity-link { display:block; width:100%; min-width:0; }
+.github-activity img {
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:auto;
+  object-fit:contain;
+}
+.github-activity-caption {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:5px;
+  margin:8px 2px 0!important;
+  color:var(--faint)!important;
+  font-size:11px!important;
+  line-height:1.5!important;
+}
+.github-activity-caption a {
+  color:var(--muted-foreground);
+  text-decoration:underline;
+  text-decoration-color:var(--border-strong);
+  text-underline-offset:3px;
+}
+.github-activity-caption a:hover { color:var(--foreground); }
+@media(max-width:700px) {
+  .github-activity { padding:10px 8px 8px; border-radius:10px; }
+  .github-activity img { width:100%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .github-activity-caption a { transition:none; }
+}
