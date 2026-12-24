@@ -1,5 +1,5 @@
-import {useEffect,useState} from 'react'
-import {Linkedin,Mail,Sun,Moon,ArrowUpRight,ArrowUp,Copy,Check,House,FolderKanban,BriefcaseBusiness,GraduationCap} from 'lucide-react'
+import {useState} from 'react'
+import {Github,Linkedin,Mail,Sun,Moon,ArrowUpRight,ArrowUp,Copy,Check,House,FolderKanban,BriefcaseBusiness,GraduationCap} from 'lucide-react'
 import {turnTheme,warmTheme,type Theme} from './theme'
 import {GlassTabs} from './components/liquid-glass/glass-tabs'
 
