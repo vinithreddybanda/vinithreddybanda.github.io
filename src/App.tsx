@@ -80,7 +80,7 @@ export default function App(){
      </section>
      <section id="activity" className="docs-section github-activity-section">
       <h2>GitHub activity</h2>
-      <p>A year of public contributions, shown in a quiet monochrome scale.</p>
+      <p>A quiet record of the work behind the projects — each square marks a day of building, learning and contributing. Press and hold any day to see its activity.</p>
       <GitHubActivity theme={theme}/>
      </section>
      <section id="work" className="docs-section">
