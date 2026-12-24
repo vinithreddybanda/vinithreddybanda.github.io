@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react'
-import {Github,Linkedin,Mail,Sun,Moon,ArrowUpRight,ArrowUp,Copy,Check,House,FolderKanban,BriefcaseBusiness,GraduationCap} from 'lucide-react'
+import {Linkedin,Mail,Sun,Moon,ArrowUpRight,ArrowUp,Copy,Check,House,FolderKanban,BriefcaseBusiness,GraduationCap} from 'lucide-react'
 import {turnTheme,warmTheme,type Theme} from './theme'
 import {GlassTabs} from './components/liquid-glass/glass-tabs'
 
@@ -21,25 +21,13 @@ export default function App(){
  const[theme,setTheme]=useState<Theme>(()=>document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light')
  const[active,setActive]=useState('about')
  const[copyState,setCopyState]=useState(false)
- useEffect(()=>{
-  const elements=sections.map(s=>document.getElementById(s.id)).filter((x):x is HTMLElement=>!!x)
-  const observer=new IntersectionObserver(entries=>{
-   const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top)
-   if(visible[0])setActive(visible[0].target.id)
-  },{rootMargin:'-88px 0px -60% 0px'})
-  elements.forEach(e=>observer.observe(e))
-  return()=>observer.disconnect()
- },[])
  const toggle=(e:React.MouseEvent<HTMLButtonElement>)=>turnTheme(theme==='dark'?'light':'dark',e.currentTarget,setTheme)
  const copy=async()=>{try{await navigator.clipboard.writeText(window.location.href);setCopyState(true);window.setTimeout(()=>setCopyState(false),1400)}catch{}}
  return <>
   <header className="docs-header">
    <div className="docs-header-inner">
     <a href="#top" className="docs-wordmark"><span>Vinith</span><strong>Reddy Banda</strong></a>
-    <div className="docs-header-actions">
-     <a className="docs-icon-button" href="https://github.com/vinithreddybanda" target="_blank" rel="noreferrer" aria-label="GitHub"><Github/></a>
-     <button className="docs-icon-button" onPointerEnter={warmTheme} onFocus={warmTheme} onClick={toggle} aria-label={theme==='dark'?'Switch to light theme':'Switch to dark theme'}>{theme==='dark'?<Sun/>:<Moon/>}</button>
-    </div>
+
    </div>
   </header>
   <div id="top" className="docs-frame docs-layout">
@@ -148,7 +136,7 @@ export default function App(){
    <GlassTabs
     aria-label="Navigate portfolio sections"
     value={active}
-    onValueChange={(id)=>document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'})}
+    onValueChange={(id)=>{setActive(id);document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'})}}
     size="lg"
     surface="hybrid"
     options={[
@@ -159,6 +147,7 @@ export default function App(){
      {value:'contact',label:'',icon:<Mail/>, 'aria-label':'Contact'},
     ]}
    />
+   <button className="portfolio-theme-button" onPointerEnter={warmTheme} onFocus={warmTheme} onClick={toggle} aria-label={theme==='dark'?'Switch to light theme':'Switch to dark theme'}>{theme==='dark'?<Sun/>:<Moon/>}</button>
   </div>
  </>
 }
