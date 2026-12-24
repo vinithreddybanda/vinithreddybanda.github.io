@@ -1,5 +1,4 @@
-import {useEffect,useRef,useState} from 'react'
-import {GlimmScope,type GlimmScopeHandle} from 'glimm/react'
+import {useEffect,useState} from 'react'
 import {House,UserRound,BriefcaseBusiness,GraduationCap,Mail} from 'lucide-react'
 import {GlassTabs} from './components/liquid-glass/glass-tabs'
 import {GlassLayer} from './components/liquid-glass/glass-layer'
@@ -8,22 +7,11 @@ const sections=[{value:'home',icon:<House aria-hidden="true"/>,'aria-label':'Hom
 type Section=(typeof sections)[number]['value']
 export default function App(){
  const[theme,setTheme]=useState<Theme>(()=>document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light')
- const pageScope=useRef<GlimmScopeHandle>(null)
- const pageBounds=useRef<HTMLDivElement>(null)
  const[active,setActive]=useState<Section>('home')
  useEffect(()=>{const nodes=sections.map(s=>document.getElementById(s.value)).filter((x):x is HTMLElement=>!!x);const observer=new IntersectionObserver(entries=>{const visible=entries.filter(e=>e.isIntersecting);if(!visible.length)return;const readingLine=window.innerHeight*.35;const closest=visible.reduce((best,current)=>Math.abs(current.boundingClientRect.top-readingLine)<Math.abs(best.boundingClientRect.top-readingLine)?current:best);setActive(closest.target.id as Section)},{rootMargin:'-20% 0px -40% 0px',threshold:0});nodes.forEach(n=>observer.observe(n));return()=>observer.disconnect()},[])
  const navigate=(id:Section)=>{setActive(id);document.getElementById(id)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
- const toggle=(e:React.MouseEvent<HTMLButtonElement>)=>{
-  const bounds=pageBounds.current?.getBoundingClientRect()
-  const control=e.currentTarget.getBoundingClientRect()
-  if(bounds) pageScope.current?.play({
-   at:[control.left-bounds.left+control.width/2,control.top-bounds.top+control.height/2],
-   work:()=>new Promise<void>(resolve=>window.setTimeout(resolve,620)),
-   change:()=>{},
-  })
-  turnTheme(theme==='dark'?'light':'dark',e.currentTarget,setTheme)
- }
- return <div ref={pageBounds} className="page-bend-root"><GlimmScope ref={pageScope} curve={0.12} direction="ttb" sweepMs={2700} outroMs={220} peakAlpha={0} style={{position:'relative',display:'block',width:'100%',minHeight:'100vh'}}>
+ const toggle=(e:React.MouseEvent<HTMLButtonElement>)=>turnTheme(theme==='dark'?'light':'dark',e.currentTarget,setTheme)
+ return <>
  <header className="page-frame site-top"><a className="wordmark" href="#home">Vinith Reddy Banda</a><div className="top-meta"><span><i className="status-dot"/>Available for meaningful work</span><span>Hyderabad, India</span></div></header>
  <main className="page-frame">
  <section id="home" className="hero" aria-labelledby="hero-title"><p className="eyebrow"><i className="status-dot"/>Software Engineer · Hyderabad, India</p><h1 id="hero-title"><span>Vinith Reddy</span><span>Banda.</span></h1><p className="hero-copy">Usually building something, or listening to something. I build across Android, web and developer tooling, with a focus on thoughtful details and reliable experiences.</p><div className="hero-links"><a href="https://github.com/vinithreddybanda" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/vinithreddybanda/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="mailto:vinithreddybanda@gmail.com">Email ↗</a></div><span className="scroll-note">Scroll to explore ↓</span></section>
@@ -41,5 +29,5 @@ export default function App(){
  </main>
  <div className="dock-position"><div className="portfolio-dock"><GlassTabs aria-label="Portfolio sections" value={active} onValueChange={v=>navigate(v as Section)} options={sections} size="md"/></div>
  <button type="button" className="theme-button" aria-label={theme==='dark'?'Switch to light appearance':'Switch to dark appearance'} onPointerEnter={warmTheme} onFocus={warmTheme} onClick={toggle}><GlassLayer material="clear"/><svg className="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.7"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42" strokeLinecap="round"/></svg><svg className="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.3A8.7 8.7 0 0 1 8.7 3.8 8.9 8.9 0 1 0 20.2 15.3Z" strokeLinecap="round" strokeLinejoin="round"/></svg></button></div>
- </GlimmScope></div>
+ </>
 }
