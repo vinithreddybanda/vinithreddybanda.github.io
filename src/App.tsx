@@ -139,6 +139,7 @@ export default function App(){
     onValueChange={(id)=>{setActive(id);document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'})}}
     size="lg"
     surface="hybrid"
+    className="portfolio-dock-tabs"
     options={[
      {value:'about',label:'',icon:<House/>, 'aria-label':'About'},
      {value:'work',label:'',icon:<FolderKanban/>, 'aria-label':'Selected work'},
