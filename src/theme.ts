@@ -1,63 +1,83 @@
-export type Theme='light'|'dark'
+export type Theme = 'light' | 'dark'
 
-// The theme turn uses the original Liquid Glass Distortion Wave, opening as a
-// ring at the exact pointer position. The wave carries the sparkle field.
-const TURN={
- look:'wave' as const,
- from:'center' as const,
- gather:0,
- hold:1,
- strike:1,
- snap:0,
- release:240,
- run:2400,
- wave:{
-  anticipation:0,
-  travel:2.65,
-  linger:0.1,
-  rimFade:2.2,
-  pull:0,
-  inhale:0,
-  gatherGlow:0,
-  gatherDots:0,
-  amplitude:28,
-  lensWidth:128,
-  aberration:0.72,
-  swell:19,
-  blur:15,
-  blurAhead:70,
-  blurBehind:190,
-  lead:112,
-  tail:250,
-  strength:0.88,
-  rimWidth:17,
-  rimUnevenness:1.15,
-  rimStrength:0.95,
-  rimSoftness:270,
-  rimPulse:0.8,
-  hairlineWidth:1.9,
-  hairlineOpacity:1,
-  hairlineWhite:1,
-  hairlineLinger:0.72,
-  hairlineFade:2.4,
-  particleCount:156,
-  particleSize:2.15,
-  particleReach:190,
-  particleFlight:42,
-  particleGap:20,
-  particleLife:2.75,
-  particleSpread:0.92,
- },
+const TURN = {
+  // Exact values from bilalgursen/liquid-glass/src/site/theme.ts.
+  look: 'band' as const,
+  gather: 620,
+  hold: 1,
+  strike: 1,
+  snap: 440,
+  release: 220,
+  run: 2700,
+  tight: 28,
+  curve: 0.12,
+  alpha: 1.1,
+  brightness: 1.15,
+  dim: 1.15,
+  swell: 0.15,
+  tones: 0,
+  soft: 1.2,
+  dusk: 0.09,
 }
-const PALETTE={dark:{a:[.6845,.4668,.5485],b:[.3523,.3275,.4449],c:[.5,.5,.5],d:[.8777,.2144,.525]},light:{a:[.2145,.5587,.8347],b:[.258,.2285,.173],c:[.5,.5,.5],d:[.3511,.9302,.6401]}}
-const sweep=()=>import('./components/liquid-glass/glass-sweep')
-export const warmTheme=()=>void sweep().catch(()=>{})
-function applyTheme(t:Theme,update:(t:Theme)=>void){document.documentElement.setAttribute('data-theme',t);document.documentElement.style.colorScheme=t;document.querySelector('meta[name="theme-color"]')?.setAttribute('content',t==='dark'?'#08090a':'#fbfbfc');try{localStorage.setItem('portfolio-theme',t)}catch{}update(t);const swap=new ResizeObserver(()=>{swap.disconnect();for(const a of document.getAnimations())if(a instanceof CSSTransition)a.finish()});swap.observe(document.documentElement)}
-export function turnTheme(t:Theme,control:Element,update:(t:Theme)=>void,origin?:{x:number;y:number}){
- sweep().then(({sweepFrom,sweepPage})=>{
-  const source=sweepFrom(control,'center')
-  const at=origin??source.at
-  const played=sweepPage({...source,at,under:null,from:'center',colors:null,tune:{...TURN,palette:PALETTE[t]},work:Promise.resolve(),change:()=>applyTheme(t,update)})
-  if(!played)applyTheme(t,update)
- },()=>applyTheme(t,update))
+
+const PALETTE = {
+  dark: {
+    a: [0.6845, 0.4668, 0.5485],
+    b: [0.3523, 0.3275, 0.4449],
+    c: [0.5, 0.5, 0.5],
+    d: [0.8777, 0.2144, 0.525],
+  },
+  light: {
+    a: [0.2145, 0.5587, 0.8347],
+    b: [0.258, 0.2285, 0.173],
+    c: [0.5, 0.5, 0.5],
+    d: [0.3511, 0.9302, 0.6401],
+  },
+}
+
+const sweep = () => import('./components/liquid-glass/glass-sweep')
+export const warmTheme = () => void sweep().catch(() => {})
+
+function setTheme(t: Theme, update: (t: Theme) => void) {
+  document.documentElement.setAttribute('data-theme', t)
+  document.documentElement.style.colorScheme = t
+  for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+    meta.setAttribute('content', t === 'dark' ? '#08090a' : '#fbfbfc')
+  }
+  try {
+    localStorage.setItem('portfolio-theme', t)
+  } catch {}
+  update(t)
+
+  const swap = new ResizeObserver(() => {
+    swap.disconnect()
+    for (const animation of document.getAnimations()) {
+      if (animation instanceof CSSTransition) animation.finish()
+    }
+  })
+  swap.observe(document.documentElement)
+}
+
+/**
+ * Same origin, timing, band, palettes and fallback as the upstream theme demo.
+ * The control is the lean origin; the band travels from the top.
+ */
+export function turnTheme(t: Theme, control: Element, update: (t: Theme) => void) {
+  sweep().then(
+    ({ sweepFrom, sweepPage }) => {
+      const { at, keep, above } = sweepFrom(control, 'center')
+      const played = sweepPage({
+        at,
+        keep,
+        above,
+        from: 'top',
+        colors: null,
+        tune: { ...TURN, palette: PALETTE[t] },
+        work: Promise.resolve(),
+        change: () => setTheme(t, update),
+      })
+      if (!played) setTheme(t, update)
+    },
+    () => setTheme(t, update),
+  )
 }
