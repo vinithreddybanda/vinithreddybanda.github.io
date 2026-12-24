@@ -7,7 +7,7 @@ type Section=(typeof sections)[number]['value']
 export default function App(){
  const[theme,setTheme]=useState<Theme>(()=>document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light')
  const[active,setActive]=useState<Section>('home')
- useEffect(()=>{const nodes=sections.map(s=>document.getElementById(s.value)).filter((x):x is HTMLElement=>!!x);const observer=new IntersectionObserver(entries=>{const top=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(top)setActive(top.target.id as Section)},{rootMargin:'-32% 0px -52% 0px',threshold:[0,.15,.35,.6]});nodes.forEach(n=>observer.observe(n));return()=>observer.disconnect()},[])
+ useEffect(()=>{const nodes=sections.map(s=>document.getElementById(s.value)).filter((x):x is HTMLElement=>!!x);const observer=new IntersectionObserver(entries=>{const visible=entries.filter(e=>e.isIntersecting);if(!visible.length)return;const readingLine=window.innerHeight*.35;const closest=visible.reduce((best,current)=>Math.abs(current.boundingClientRect.top-readingLine)<Math.abs(best.boundingClientRect.top-readingLine)?current:best);setActive(closest.target.id as Section)},{rootMargin:'-20% 0px -40% 0px',threshold:0});nodes.forEach(n=>observer.observe(n));return()=>observer.disconnect()},[])
  const navigate=(id:Section)=>{setActive(id);document.getElementById(id)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
  const toggle=(e:React.MouseEvent<HTMLButtonElement>)=>turnTheme(theme==='dark'?'light':'dark',e.currentTarget,setTheme)
  return <>
