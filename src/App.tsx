@@ -1,3 +1,4 @@
+import './blood.css'
 import {useEffect,useState} from 'react'
 import {
   ArrowDown, ArrowRight, ArrowUpRight, Check, Code2, Github, Linkedin,
