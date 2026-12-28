@@ -33,7 +33,7 @@ export default function App() {
         <SocialLink href="mailto:vinithreddybanda@gmail.com" label="Email"><Mail/></SocialLink>
       </div>
     </header>
-    <main className="page-stage" key={page}>
+    <main className="page-stage">
       <GlassTabBar<Page> aria-label="Portfolio sections" value={page} onValueChange={setPage} items={navItems} className="floating-nav" surface="hybrid" lens="frosted">
         <GlassTabBarPanel value="home">
           <section className="page page-home">
