@@ -1,162 +1,246 @@
-import {useState} from 'react'
-import {Github,Linkedin,Mail,Sun,Moon,ArrowUpRight,ArrowUp,Copy,Check,House,FolderKanban,BriefcaseBusiness,GraduationCap} from 'lucide-react'
-import {turnTheme,warmTheme,type Theme} from './theme'
-import {GlassTabs} from './components/liquid-glass/glass-tabs'
+import {useEffect,useState} from 'react'
+import {
+  ArrowDown, ArrowRight, ArrowUpRight, Check, Code2, Github, Linkedin,
+  Mail, MapPin, Terminal, ExternalLink, Braces, Layers3, Cpu
+} from 'lucide-react'
 import {GitHubActivity} from './components/GitHubActivity'
 
-const sections=[
- {id:'about',label:'About'},
- {id:'activity',label:'GitHub activity'},
- {id:'work',label:'Selected work'},
- {id:'experience',label:'Experience'},
- {id:'education',label:'Education'},
- {id:'contact',label:'Contact'},
+const nav = [
+  {id:'work',label:'Work'},
+  {id:'activity',label:'Activity'},
+  {id:'experience',label:'Experience'},
+  {id:'about',label:'About'},
+  {id:'contact',label:'Contact'},
 ]
-const projects=[
- {name:'Prettify',url:'https://github.com/vinithreddybanda/prettify',description:'An open-source Android music experience focused on reliable playback, careful interaction design and a cohesive native interface.'},
- {name:'CareSchedule',url:'https://github.com/vinithreddybanda',description:'A healthcare scheduling platform with role-based workflows, REST APIs and scheduling logic designed to prevent provider double-bookings.'},
- {name:'Journal AI',url:'https://github.com/vinithreddybanda/journalai',description:'An AI-assisted journaling application built with Next.js, Supabase and Groq, with mood analysis and a containerized deployment pipeline.'},
- {name:'Hearth',url:'https://github.com/vinithreddybanda',description:'A sustainability-focused social map for discovering local places, reporting civic issues and organizing community volunteering.'},
- {name:'Thalassemia Blood Warriors',url:'https://github.com/vinithreddybanda',description:'An AI-for-good hackathon project using Azure OpenAI and retrieval-augmented generation to support blood-donor discovery and emergency coordination.'},
-]
-export default function App(){
- const[theme,setTheme]=useState<Theme>(()=>document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light')
- const[active,setActive]=useState('about')
- const[copyState,setCopyState]=useState(false)
- const toggle=(e:React.MouseEvent<HTMLButtonElement>)=>turnTheme(theme==='dark'?'light':'dark',e.currentTarget,setTheme)
- const copy=async()=>{try{await navigator.clipboard.writeText(window.location.href);setCopyState(true);window.setTimeout(()=>setCopyState(false),1400)}catch{}}
- return <>
-  <header className="docs-header">
-   <div className="docs-header-inner">
-    <a href="#top" className="docs-wordmark"><span>Vinith</span><strong>Reddy Banda</strong></a>
 
-   </div>
-  </header>
-  <div id="top" className="docs-frame docs-layout">
-   <aside className="docs-sidebar">
-    <nav className="docs-side-scroll" aria-label="Portfolio sections">
-     <div className="docs-side-group">
-      <p className="docs-side-label">Profile</p>
-      <a className="docs-side-link" href="#about" aria-current={active==='about'?'location':undefined}>About me</a>
-      <a className="docs-side-link" href="#activity" aria-current={active==='activity'?'location':undefined}>GitHub activity</a>
-      <a className="docs-side-link" href="#work" aria-current={active==='work'?'location':undefined}>Selected work</a>
-     </div>
-     <div className="docs-side-group">
-      <p className="docs-side-label">Background</p>
-      <a className="docs-side-link" href="#experience" aria-current={active==='experience'?'location':undefined}>Experience</a>
-      <a className="docs-side-link" href="#education" aria-current={active==='education'?'location':undefined}>Education</a>
-     </div>
-     <div className="docs-side-group">
-      <p className="docs-side-label">Elsewhere</p>
-      <a className="docs-side-link" href="https://github.com/vinithreddybanda" target="_blank" rel="noreferrer">GitHub ↗</a>
-      <a className="docs-side-link" href="https://www.linkedin.com/in/vinithreddybanda/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-      <a className="docs-side-link" href="mailto:vinithreddybanda@gmail.com">Email ↗</a>
-     </div>
-    </nav>
-    <div style={{paddingTop:16}}>
-     <div style={{border:'1px solid var(--border)',borderRadius:12,padding:14,background:'var(--surface)'}}>
-      <p style={{margin:'0 0 7px',fontSize:12,fontWeight:550}}>Currently building</p>
-      <p style={{margin:0,color:'var(--muted-foreground)',fontSize:12,lineHeight:1.6}}>Prettify · Android music player</p>
-     </div>
+const projects = [
+  {
+    number:'01',name:'Prettify',kind:'ANDROID · OPEN SOURCE',year:'2026',
+    description:'An open-source music experience built around dependable playback, deliberate interaction design and a cohesive native Android interface.',
+    stack:['Kotlin','Jetpack Compose','Media3'],
+    href:'https://github.com/vinithreddybanda/prettify',
+    featured:true,
+  },
+  {
+    number:'02',name:'Journal AI',kind:'AI · FULL STACK',year:'2025',
+    description:'A private journaling experience that turns daily reflections into useful mood insights, powered by a modern web stack and language models.',
+    stack:['Next.js','Supabase','Groq'],
+    href:'https://github.com/vinithreddybanda/journalai',
+    featured:false,
+  },
+  {
+    number:'03',name:'CareSchedule',kind:'HEALTHCARE · PLATFORM',year:'2026',
+    description:'A clinic scheduling platform with role-based workflows, provider availability and appointment rules designed to prevent booking conflicts.',
+    stack:['ASP.NET Core','React','SQL Server'],
+    href:'https://github.com/vinithreddybanda',
+    featured:false,
+  },
+  {
+    number:'04',name:'Hearth',kind:'CIVIC TECH · MAPS',year:'2025',
+    description:'A community-first map for discovering local places, reporting civic issues and making neighbourhood volunteering easier to coordinate.',
+    stack:['Next.js','Google Maps','Supabase'],
+    href:'https://github.com/vinithreddybanda',
+    featured:false,
+  },
+  {
+    number:'05',name:'Thalassemia Blood Warriors',kind:'AI FOR GOOD · HACKATHON',year:'2025',
+    description:'An Azure-based RAG prototype exploring donor discovery, emergency coordination and access to structured blood-donation information.',
+    stack:['Azure OpenAI','RAG','Python'],
+    href:'https://github.com/vinithreddybanda',
+    featured:false,
+  },
+]
+
+const skills = ['Android engineering','Full-stack development','Interface engineering','API design','AI integrations','Deployment & tooling']
+
+function SectionHeading({number,title,detail}:{number:string,title:string,detail:string}) {
+  return <div className="blood-rail">
+    <span className="blood-index">{number} <i> / </i> 05</span>
+    <h2>{title}</h2>
+    <p>{detail}</p>
+  </div>
+}
+
+export default function App(){
+  const [active,setActive]=useState('work')
+  const [menuOpen,setMenuOpen]=useState(false)
+  const [copied,setCopied]=useState(false)
+
+  useEffect(()=>{
+    document.documentElement.dataset.theme='dark'
+    document.documentElement.style.colorScheme='dark'
+    const nodes=nav.map(item=>document.getElementById(item.id)).filter(Boolean) as HTMLElement[]
+    const observer=new IntersectionObserver(entries=>{
+      const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0]
+      if(visible)setActive(visible.target.id)
+    },{rootMargin:'-18% 0px -62% 0px',threshold:[0,.15,.35,.6]})
+    nodes.forEach(node=>observer.observe(node))
+    return()=>observer.disconnect()
+  },[])
+
+  const goTo=(id:string)=>{
+    setMenuOpen(false)
+    document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'})
+  }
+  const copyEmail=async()=>{
+    try{
+      await navigator.clipboard.writeText('vinithreddybanda@gmail.com')
+      setCopied(true)
+      window.setTimeout(()=>setCopied(false),1600)
+    }catch{}
+  }
+
+  return <div className="blood-site" id="top">
+    <div className="blood-topline">
+      <span><i className="blood-live-dot"/> PERSONAL PORTFOLIO <b>·</b> SOFTWARE ENGINEERING</span>
+      <span className="blood-topline-right">INDIA <b>—</b> {new Date().getFullYear()}</span>
     </div>
-   </aside>
-   <main className="docs-main">
-    <article className="docs-article">
-     <header className="docs-article-head">
-      <p className="docs-crumb">Portfolio / Introduction</p>
-      <h1 className="docs-title">Vinith Reddy Banda</h1>
-      <p className="docs-description">Software engineer building considered experiences across Android, web and developer tooling.</p>
-      <div className="docs-actions">
-       <a className="docs-action" href="https://github.com/vinithreddybanda" target="_blank" rel="noreferrer"><Github size={14}/>GitHub</a>
-       <a className="docs-action" href="https://www.linkedin.com/in/vinithreddybanda/" target="_blank" rel="noreferrer"><Linkedin size={14}/>LinkedIn</a>
-       <a className="docs-action" href="mailto:vinithreddybanda@gmail.com"><Mail size={14}/>Contact</a>
-       <button className="docs-action" onClick={copy}>{copyState?<Check size={14}/>:<Copy size={14}/>} {copyState?'Copied':'Copy link'}</button>
+
+    <header className="blood-header">
+      <a className="blood-brand" href="#top" aria-label="Vinith Reddy Banda home">
+        <span className="blood-brand-mark">V<span>R</span>B</span>
+        <span className="blood-brand-name">VINITH REDDY BANDA</span>
+      </a>
+      <nav className="blood-nav" aria-label="Main navigation">
+        {nav.map(item=><a key={item.id} href={'#'+item.id} aria-current={active===item.id?'location':undefined} onClick={e=>{e.preventDefault();goTo(item.id)}}>{item.label}</a>)}
+      </nav>
+      <a className="blood-header-link" href="https://github.com/vinithreddybanda" target="_blank" rel="noreferrer">GITHUB <ArrowUpRight size={13}/></a>
+      <button className="blood-menu-toggle" aria-label={menuOpen?'Close navigation':'Open navigation'} aria-expanded={menuOpen} onClick={()=>setMenuOpen(v=>!v)}>
+        <span/><span/>
+      </button>
+    </header>
+    {menuOpen&&<nav className="blood-mobile-nav" aria-label="Mobile navigation">
+      {nav.map(item=><a key={item.id} href={'#'+item.id} onClick={e=>{e.preventDefault();goTo(item.id)}}>{item.label}<ArrowUpRight size={15}/></a>)}
+      <a href="https://github.com/vinithreddybanda" target="_blank" rel="noreferrer">GitHub<ArrowUpRight size={15}/></a>
+    </nav>}
+
+    <main>
+      <section className="blood-hero" aria-labelledby="hero-title">
+        <div className="blood-hero-copy">
+          <p className="blood-kicker"><span>01</span> ENGINEERING WITH INTENT</p>
+          <h1 id="hero-title">BUILDING<br/><em>SOFTWARE</em><br/>THAT <span>MATTERS.</span></h1>
+          <p className="blood-hero-lead">I'm Vinith — a software engineer focused on the details where reliable systems meet thoughtful interfaces.</p>
+          <div className="blood-hero-actions">
+            <a className="blood-button blood-button-primary" href="#work" onClick={e=>{e.preventDefault();goTo('work')}}>EXPLORE MY WORK <ArrowDown size={14}/></a>
+            <a className="blood-button blood-button-quiet" href="mailto:vinithreddybanda@gmail.com">GET IN TOUCH <ArrowUpRight size={14}/></a>
+          </div>
+          <div className="blood-hero-meta">
+            <span><MapPin size={13}/> INDIA</span>
+            <span><i/> ANDROID · WEB · SYSTEMS</span>
+          </div>
+        </div>
+
+        <div className="blood-hero-art" aria-label="Code illustration">
+          <div className="blood-art-top"><span><i/> LIVE BUILD NOTES</span><span>VRB / 001</span></div>
+          <div className="blood-code-window">
+            <div className="blood-code-title"><span>approach.ts</span><span>TS&nbsp; / &nbsp;UTF-8</span></div>
+            <pre aria-label="Engineering principles"><code>
+<span className="code-muted">01</span> <span className="code-purple">const</span> <span className="code-white">engineer</span> = {'{'} 
+<span className="code-muted">02</span>   <span className="code-red">reliability</span>: <span className="code-green">'non-negotiable'</span>,
+<span className="code-muted">03</span>   <span className="code-red">interfaces</span>: <span className="code-green">'intentional'</span>,
+<span className="code-muted">04</span>   <span className="code-red">performance</span>: <span className="code-green">'measurable'</span>,
+<span className="code-muted">05</span>   <span className="code-red">complexity</span>: <span className="code-green">'under control'</span>,
+<span className="code-muted">06</span>   <span className="code-red">curiosity</span>: <span className="code-purple">Infinity</span>,
+<span className="code-muted">07</span> {'}'}
+<span className="code-muted">08</span>
+<span className="code-muted">09</span> <span className="code-purple">export default</span> <span className="code-white">engineer</span><span className="code-red">;</span><span className="blood-caret"/></code></pre>
+            <div className="blood-code-foot"><span><span className="blood-code-dot"/> SYSTEMS READY</span><span>BUILD / 2026</span></div>
+          </div>
+          <div className="blood-art-caption"><span>FIG. 01</span><span>THE PRINCIPLES BEHIND THE PROCESS</span></div>
+          <div className="blood-art-stamp">MAKE<br/>IT<br/><span>WORK.</span></div>
+        </div>
+        <div className="blood-hero-bottom"><span>SCROLL TO EXPLORE</span><span className="blood-scroll-line"/></div>
+      </section>
+
+      <div className="blood-signal-strip">
+        <span>FOCUS AREAS</span>
+        {['NATIVE ANDROID','FULL-STACK SYSTEMS','INTERACTION DESIGN','OPEN SOURCE'].map(label=><b key={label}>{label}<i>✳</i></b>)}
       </div>
-     </header>
-     <section id="about" className="docs-section">
-      <h2>About</h2>
-      <p>I am an engineer interested in the space where reliable systems meet thoughtful interfaces. I work across Android, web applications and developer tooling, with a particular focus on performance, interaction quality and maintainable architecture.</p>
-      <p>I care about how software behaves under real conditions: playback that does not break, interfaces that remain responsive, and systems whose complexity stays understandable.</p>
-     </section>
-     <section id="activity" className="docs-section github-activity-section">
-      <h2>GitHub activity</h2>
-      <p>A quiet record of the work behind the projects — each square marks a day of building, learning and contributing. Press and hold any day to see its activity.</p>
-      <GitHubActivity theme={theme}/>
-     </section>
-     <section id="work" className="docs-section">
-      <h2>Selected work</h2>
-      <p>A selection of projects and experiments. Each one is built to solve a concrete problem, not to inflate a feature list.</p>
-      <div className="docs-project-list">
-       {projects.map((p,i)=><article className="docs-project" key={p.name}>
-        <span className="docs-project-index">{String(i+1).padStart(2,'0')}</span>
-        <h3 className="docs-project-title"><a href={p.url} target="_blank" rel="noreferrer">{p.name}</a></h3>
-        <p className="docs-project-description">{p.description}</p>
-        <a className="docs-project-arrow" href={p.url} target="_blank" rel="noreferrer" aria-label={'Open '+p.name}><ArrowUpRight size={14}/></a>
-       </article>)}
-      </div>
-     </section>
-     <section id="experience" className="docs-section">
-      <h2>Experience</h2>
-      <div className="docs-entry">
-       <h3>Cognizant Technology Solutions</h3>
-       <p>.NET Full Stack Intern · February 2026 – May 2026</p>
-       <p>Worked across ASP.NET Core, React, Entity Framework Core, SQL Server and REST APIs, contributing to full-stack application development.</p>
-      </div>
-     </section>
-     <section id="education" className="docs-section">
-      <h2>Education</h2>
-      <div className="docs-columns">
-       <div className="docs-column">
-        <p className="docs-column-label">Bachelor's degree</p>
-        <article className="docs-entry"><h3>Chaitanya Bharati Institute of Technology</h3><p>B.E. · Information Technology<br/>2022–2026 · Hyderabad, India<br/>CGPA 8.43</p></article>
-       </div>
-       <div className="docs-column">
-        <p className="docs-column-label">Diploma</p>
-        <article className="docs-entry"><h3>Government Polytechnic, Warangal</h3><p>Computer Engineering<br/>2020–2023 · Warangal, India<br/>CGPA 9.74</p></article>
-       </div>
-      </div>
-     </section>
-     <section id="contact" className="docs-section">
-      <h2>Contact</h2>
-      <p>For thoughtful collaborations, engineering opportunities or a conversation about building better software.</p>
-      <div className="docs-contact"><a href="mailto:vinithreddybanda@gmail.com">vinithreddybanda@gmail.com ↗</a><span className="docs-crumb">Open to meaningful work</span></div>
-     </section>
-    </article>
-    <aside className="docs-toc">
-     <p className="docs-toc-label">On this page</p>
-     <nav className="docs-toc-list" aria-label="On this page">
-      {sections.map(s=><a key={s.id} href={'#'+s.id} aria-current={active===s.id?'location':undefined}>{s.label}</a>)}
-     </nav>
-     <a href="#top" className="docs-back-top"><ArrowUp size={13}/>Back to top</a>
-    </aside>
-   </main>
+
+      <section className="blood-band" id="work">
+        <SectionHeading number="01" title="Selected work" detail="A few things I've designed, built and shipped."/>
+        <div className="blood-band-body">
+          <div className="blood-work-intro"><p>REAL PROBLEMS. CONSIDERED SOLUTIONS.</p><span>PROJECT INDEX <b>05</b></span></div>
+          <div className="blood-project-grid">
+            {projects.map(project=><article className={'blood-project'+(project.featured?' blood-project-featured':'')} key={project.number}>
+              <div className="blood-project-top"><span>{project.number} <i>/</i> {project.kind}</span><span>{project.year}</span></div>
+              <div className="blood-project-main">
+                <div className="blood-project-symbol">{project.number==='01'?<Layers3/>:project.number==='02'?<Braces/>:project.number==='03'?<Cpu/>:<Code2/>}</div>
+                <h3>{project.name}</h3>
+                <p>{project.description}</p>
+              </div>
+              <div className="blood-project-bottom">
+                <div className="blood-tags">{project.stack.map(tag=><span key={tag}>{tag}</span>)}</div>
+                <a href={project.href} target="_blank" rel="noreferrer" aria-label={'Open '+project.name}><ArrowUpRight size={18}/></a>
+              </div>
+            </article>)}
+          </div>
+          <a className="blood-all-work" href="https://github.com/vinithreddybanda?tab=repositories" target="_blank" rel="noreferrer">BROWSE ALL REPOSITORIES <ArrowUpRight size={14}/></a>
+        </div>
+      </section>
+
+      <section className="blood-band blood-band-activity" id="activity">
+        <SectionHeading number="02" title="Activity log" detail="Consistency is built one contribution at a time."/>
+        <div className="blood-band-body">
+          <div className="blood-activity-heading"><div><span>GITHUB / CONTRIBUTIONS</span><h3>A record of<br/><em>showing up.</em></h3></div><a href="https://github.com/vinithreddybanda" target="_blank" rel="noreferrer">VIEW PROFILE <ArrowUpRight size={13}/></a></div>
+          <div className="blood-activity-shell"><GitHubActivity theme="dark"/></div>
+        </div>
+      </section>
+
+      <section className="blood-band" id="experience">
+        <SectionHeading number="03" title="Experience" detail="Where engineering meets delivery."/>
+        <div className="blood-band-body">
+          <article className="blood-experience">
+            <div className="blood-experience-date">FEB 2026 — MAY 2026 <span>·</span> INTERNSHIP</div>
+            <div className="blood-experience-main">
+              <div><h3>Cognizant Technology Solutions</h3><p className="blood-role">.NET FULL STACK INTERN</p></div>
+              <p>Contributed to full-stack application development across ASP.NET Core, React, Entity Framework Core and SQL Server, working with REST APIs and data-driven workflows.</p>
+              <div className="blood-tags"><span>C#</span><span>ASP.NET CORE</span><span>REACT</span><span>EF CORE</span><span>SQL SERVER</span></div>
+            </div>
+            <span className="blood-experience-arrow"><ArrowUpRight size={18}/></span>
+          </article>
+        </div>
+      </section>
+
+      <section className="blood-band" id="about">
+        <SectionHeading number="04" title="About me" detail="The person behind the pull requests."/>
+        <div className="blood-band-body blood-about-layout">
+          <div className="blood-about-statement">GOOD SOFTWARE IS<br/>A BALANCE OF<br/><em>ENGINEERING</em><br/>AND EMPATHY.</div>
+          <div className="blood-about-copy">
+            <p className="blood-about-lead">I care about what happens after the demo.</p>
+            <p>How an app behaves when the network drops. Whether playback stays gapless. Whether an interface feels immediate, clear and predictable. Whether the architecture remains understandable six months later.</p>
+            <p>My work moves between Android, web applications and backend systems. I enjoy turning complex requirements into products that feel simple to use and are dependable under the hood.</p>
+            <div className="blood-capabilities">{skills.map((skill,i)=><span key={skill}><i>0{i+1}</i>{skill}</span>)}</div>
+          </div>
+        </div>
+      </section>
+
+      <section className="blood-band" id="education">
+        <SectionHeading number="05" title="Education" detail="The foundation so far."/>
+        <div className="blood-band-body blood-education-list">
+          <article><span className="blood-education-year">2023 — 2026</span><div><h3>Chaitanya Bharati Institute of Technology</h3><p>B.E. · Information Technology</p><span>HYDERABAD, INDIA</span></div><b>8.43 <small>CGPA</small></b></article>
+          <article><span className="blood-education-year">2020 — 2023</span><div><h3>Government Polytechnic, Warangal</h3><p>Diploma · Computer Engineering</p><span>WARANGAL, INDIA</span></div><b>9.74 <small>CGPA</small></b></article>
+        </div>
+      </section>
+
+      <section className="blood-contact" id="contact">
+        <div className="blood-contact-top"><span>HAVE A GOOD PROBLEM?</span><span>LET'S BUILD SOMETHING USEFUL.</span></div>
+        <h2>LET'S MAKE<br/><em>IT HAPPEN.</em></h2>
+        <div className="blood-contact-bottom">
+          <p>For engineering opportunities, collaborations or a thoughtful conversation about software.</p>
+          <div className="blood-contact-actions">
+            <a className="blood-button blood-button-primary" href="mailto:vinithreddybanda@gmail.com">SAY HELLO <ArrowUpRight size={15}/></a>
+            <button className="blood-button blood-button-quiet" onClick={copyEmail}>{copied?<Check size={14}/>:<Mail size={14}/>} {copied?'COPIED':'COPY EMAIL'}</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer className="blood-footer">
+      <a className="blood-brand" href="#top"><span className="blood-brand-mark">V<span>R</span>B</span><span className="blood-brand-name">VINITH REDDY BANDA</span></a>
+      <span>DESIGNED WITH INTENT. BUILT WITH CARE.</span>
+      <div><a href="https://github.com/vinithreddybanda" target="_blank" rel="noreferrer">GITHUB <ArrowUpRight size={12}/></a><a href="https://www.linkedin.com/in/vinithreddybanda/" target="_blank" rel="noreferrer">LINKEDIN <ArrowUpRight size={12}/></a><a href="mailto:vinithreddybanda@gmail.com">EMAIL <ArrowUpRight size={12}/></a></div>
+      <small>© {new Date().getFullYear()} VINITH REDDY BANDA</small>
+    </footer>
   </div>
-  <footer className="docs-footer">
-   <div className="docs-footer-grid">
-    <div className="docs-footer-brand"><a className="docs-wordmark" href="#top"><span>Vinith</span><strong>Reddy Banda</strong></a><p>Software engineer building thoughtful products and reliable experiences.</p></div>
-    <nav className="docs-footer-group"><strong>Portfolio</strong><a href="#about">About</a><a href="#work">Selected work</a><a href="#experience">Experience</a><a href="#education">Education</a></nav>
-    <nav className="docs-footer-group"><strong>Elsewhere</strong><a href="https://github.com/vinithreddybanda">GitHub</a><a href="https://www.linkedin.com/in/vinithreddybanda/">LinkedIn</a><a href="mailto:vinithreddybanda@gmail.com">Email</a></nav>
-    <nav className="docs-footer-group"><strong>Current focus</strong><a href="https://github.com/vinithreddybanda/prettify">Prettify · Android</a><a href="https://github.com/vinithreddybanda/journalai">Journal AI</a></nav>
-   </div>
-   <div className="docs-footer-bottom"><div className="docs-footer-bottom-inner"><span>© {new Date().getFullYear()} Vinith Reddy Banda</span><span className="docs-footer-stack">React · WebGL2 · UI SDK</span><a href="#top">Back to top ↑</a></div></div>
-  </footer>
-  <div className="portfolio-dock" aria-label="Portfolio navigation">
-   <GlassTabs
-    aria-label="Navigate portfolio sections"
-    value={active}
-    onValueChange={(id)=>{setActive(id);document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'})}}
-    size="lg"
-    surface="hybrid"
-    className="portfolio-dock-tabs"
-    options={[
-     {value:'about',label:'',icon:<House/>, 'aria-label':'About'},
-     {value:'work',label:'',icon:<FolderKanban/>, 'aria-label':'Selected work'},
-     {value:'experience',label:'',icon:<BriefcaseBusiness/>, 'aria-label':'Experience'},
-     {value:'education',label:'',icon:<GraduationCap/>, 'aria-label':'Education'},
-     {value:'contact',label:'',icon:<Mail/>, 'aria-label':'Contact'},
-    ]}
-   />
-   <button className="portfolio-theme-button" onPointerEnter={warmTheme} onFocus={warmTheme} onClick={toggle} aria-label={theme==='dark'?'Switch to light theme':'Switch to dark theme'}>{theme==='dark'?<Sun/>:<Moon/>}</button>
-  </div>
- </>
 }
