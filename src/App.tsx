@@ -279,7 +279,7 @@ export default function App() {
             <div className="footer-socials">
               <a href="https://github.com/vinithreddybanda" target="_blank" rel="noreferrer" aria-label="GitHub"><Github /></a>
               <a href="https://www.instagram.com/vinithreddybanda/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram /></a>
-              <a href="https://www.linkedin.com/in/vinithreddybanda/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><BookOpen /></a>
+              <a href="https://www.linkedin.com/in/vinithreddybanda/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin /></a>
               <a href="mailto:vinithreddybanda@gmail.com" aria-label="Email"><Mail /></a>
             </div>
           </div>
