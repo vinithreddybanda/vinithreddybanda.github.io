@@ -1,28 +1,26 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101112">
-  <meta name="description" content="Vinith Reddy Banda — software engineer building thoughtful Android, web and backend products.">
-  <meta property="og:title" content="Vinith Reddy Banda — Software Engineer">
-  <meta property="og:description" content="Thoughtful software. Solid systems.">
-  <meta property="og:type" content="website">
-  <title>Vinith Reddy Banda — Software Engineer</title>
-  <script>
-    try {
-      const saved = localStorage.getItem('portfolio-theme')
-      const theme = saved === 'light' ? 'light' : 'dark'
-      document.documentElement.dataset.theme = theme
-      document.documentElement.style.colorScheme = theme
-    } catch {
-      document.documentElement.dataset.theme = 'dark'
-      document.documentElement.style.colorScheme = 'dark'
-    }
-  </script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#0e1012"/>
+<meta name="description" content="Vinith Reddy Banda — software engineer building thoughtful Android experiences and dependable full-stack products."/>
+<meta property="og:title" content="Vinith Reddy Banda — Software Engineer"/>
+<meta property="og:description" content="Thoughtful software. Solid systems. Built with intention."/>
+<meta property="og:type" content="website"/>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+<title>Vinith Reddy Banda — Software Engineer</title>
+<script>
+try {
+ const saved=localStorage.getItem('portfolio-theme')
+ const theme=saved==='light'?'light':'dark'
+ document.documentElement.dataset.theme=theme
+ document.documentElement.style.colorScheme=theme
+} catch {
+ document.documentElement.dataset.theme='dark'
+ document.documentElement.style.colorScheme='dark'
+}
+</script>
 </head>
-<body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.tsx"></script>
-</body>
+<body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
 </html>
